@@ -11,12 +11,13 @@
   /* ------------------------------------------------------------------ */
   function load() {
     try {
-      return JSON.parse(localStorage.getItem(STORE_KEY)) || { courses: {}, name: "" };
+      return JSON.parse(localStorage.getItem(STORE_KEY)) || { courses: {} };
     } catch (e) {
-      return { courses: {}, name: "" };
+      return { courses: {} };
     }
   }
   let state = load();
+  delete state.name; // older demo versions stored a name locally
   function save() {
     try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { /* private mode */ }
     updateNavCount();
@@ -238,7 +239,7 @@
             <div class="step"><div class="num">${I.video}</div><h4>Watch</h4><p>Short, focused videos introduce each topic and product.</p></div>
             <div class="step"><div class="num">${I.presentation}</div><h4>Explore</h4><p>Click through presentations at your own pace — perfect for team training.</p></div>
             <div class="step"><div class="num">${I.quiz}</div><h4>Test</h4><p>Multiple-choice quizzes with instant feedback and explanations.</p></div>
-            <div class="step"><div class="num">${I.award}</div><h4>Certify</h4><p>Pass with 80% or more to unlock a printable certificate.</p></div>
+            <div class="step"><div class="num">${I.award}</div><h4>Certify</h4><p>Pass with 80% or more to request your certificate by email.</p></div>
           </div>
         </div>
       </section>`;
@@ -298,8 +299,8 @@
         }).join("")}
       </ul>
       <div class="cert-link">${p.complete
-        ? `<a class="btn small" href="#/certificate/${c.id}">${I.award} View certificate</a>`
-        : `<span class="muted" style="font-size:.82rem;display:flex;gap:8px;align-items:center">${I.award} Complete all modules to earn your certificate</span>`}</div>
+        ? `<a class="btn small" href="#/certificate/${c.id}">${I.award} Get certificate</a>`
+        : `<span class="muted" style="font-size:.82rem;display:flex;gap:8px;align-items:center">${I.award} Complete all modules to request your certificate</span>`}</div>
     </aside>`;
   }
 
@@ -379,7 +380,7 @@
     setMod(c.id, m.id, Object.assign({ done: true }, extra || {}));
     refreshCourseChrome(c, m.id, idx);
     if (!wasComplete && courseProgress(c).complete) {
-      toast(`${I.award} Course complete — your certificate is ready!`);
+      toast(`${I.award} Course complete — request your certificate!`);
     } else if (!was) {
       toast(`${I.check} ${typeLabel[m.type]} complete`);
     }
@@ -599,27 +600,29 @@
     const modsDone = courses.reduce((n, c) => n + courseProgress(c).done, 0);
     const scores = completed.map(quizScore).filter((x) => x != null);
     const avg = scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : null;
+    const requested = completed.filter((c) => certRequestedAt(c));
     const medal = { naf: "linear-gradient(135deg,#d4b97f,#8f6f35)", nvc: "linear-gradient(135deg,#4fbc84,#2f9a64)", nutrilabs: "linear-gradient(135deg,#2563eb,#0a3c74)" };
+    const fmtDate = (t) => new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 
     app.innerHTML = `
       <section class="dash-head"><div class="wrap">
         <div class="eyebrow">Your dashboard</div>
-        <h1 style="font-size:2.2rem">${state.name ? `Welcome back, ${esc(state.name.split(" ")[0])}` : "My learning"}</h1>
-        <p class="muted">Track your progress across every Global Supplements brand.</p>
+        <h1 style="font-size:2.2rem">My learning</h1>
+        <p class="muted">Track your progress across every Global Supplements brand. Progress is saved on this device only.</p>
         <div class="dash-stats">
           <div><b>${completed.length}/${courses.length}</b><span>Courses completed</span></div>
           <div><b>${modsDone}</b><span>Modules finished</span></div>
           <div><b>${avg != null ? avg + "%" : "–"}</b><span>Average quiz score</span></div>
-          <div><b>${completed.length}</b><span>Certificates earned</span></div>
+          <div><b>${requested.length}</b><span>Certificates requested</span></div>
         </div>
       </div></section>
       <section class="block" style="padding-top:48px">
         <div class="wrap">
-          <div class="section-head"><div><h2>Certificates</h2></div></div>
+          <div class="section-head"><div><h2>Certificates</h2></div><p>Complete a course, then request your certificate. It's emailed to you.</p></div>
           ${completed.length ? `<div class="badges">${completed.map((c) => `
             <a class="badge-item" href="#/certificate/${c.id}"><span class="medal" style="background:${medal[c.brand]}">${I.award}</span>
-              <span><b>${esc(c.title)}</b><small>${esc(brands[c.brand].fullName)} · ${quizScore(c) != null ? quizScore(c) + "%" : ""}</small></span></a>`).join("")}</div>`
-            : `<div class="empty">Complete a course to earn your first certificate.</div>`}
+              <span><b>${esc(c.title)}</b><small>${esc(brands[c.brand].fullName)} · ${quizScore(c) != null ? quizScore(c) + "% · " : ""}${certRequestedAt(c) ? "Requested " + fmtDate(certRequestedAt(c)) : "Request your certificate"}</small></span></a>`).join("")}</div>`
+            : `<div class="empty">Complete a course to request your first certificate.</div>`}
 
           <div class="section-head" style="margin-top:56px"><div><h2>${started.length ? "Your courses" : "Recommended for you"}</h2></div></div>
           <div class="course-grid">${(started.length ? started : courses.slice(0, 3)).map(courseCard).join("")}</div>
@@ -631,7 +634,32 @@
       </section>`;
   }
 
-  /* ---------- Certificate ---------- */
+  /* ---------- Certificate request ---------- */
+  // The certificate itself is created and emailed by a Power Automate flow
+  // when the learner submits the Microsoft Form. This site stores no personal data.
+  function certInfo(c) {
+    const at = completedAt(c);
+    const d = new Date(at);
+    return {
+      course: c.title,
+      brand: brands[c.brand].fullName,
+      score: quizScore(c) != null ? quizScore(c) + "%" : "Pass",
+      date: d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }),
+      isoDate: d.toISOString().slice(0, 10),
+      certId: "GSA-" + (c.id + at).split("").reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7).toString(36).toUpperCase().slice(0, 8),
+    };
+  }
+  function certFormUrl(info) {
+    const base = (window.ACADEMY.settings && window.ACADEMY.settings.certificateFormUrl) || "";
+    if (!base) return "";
+    const map = { __COURSE__: info.course, __BRAND__: info.brand, __SCORE__: info.score, __DATE__: info.isoDate, __CERTID__: info.certId };
+    return base.replace(/__(COURSE|BRAND|SCORE|DATE|CERTID)__/g, (t) => encodeURIComponent(map[t]));
+  }
+  function certRequestedAt(c) {
+    const q = c.modules.find((m) => m.type === "quiz");
+    return q ? modState(c.id, q.id).certRequestedAt : undefined;
+  }
+
   function viewCertificate(cid) {
     const c = byId(cid);
     if (!c) return viewNotFound();
@@ -641,42 +669,98 @@
     const p = courseProgress(c);
     if (!p.complete) {
       app.innerHTML = `<div class="wrap" style="padding:80px 24px;text-align:center">
-        <h1>Certificate locked</h1><p class="muted">Complete all ${p.total} modules of <b>${esc(c.title)}</b> to unlock this certificate. You've done ${p.done} so far.</p>
+        <h1>Certificate locked</h1><p class="muted">Complete all ${p.total} modules of <b>${esc(c.title)}</b> to request a certificate. You've done ${p.done} so far.</p>
         <a class="btn" href="#/course/${c.id}">Go to course ${I.arrowR}</a></div>`;
       return;
     }
-    const date = new Date(completedAt(c)).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
-    const certId = "GSA-" + (c.id + completedAt(c)).split("").reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7).toString(36).toUpperCase().slice(0, 8);
+    const info = certInfo(c);
+    const url = certFormUrl(info);
+    const quiz = c.modules.find((m) => m.type === "quiz");
     const brandLogo = b.logoOnDark ? `<span class="dark-tile"><img src="${b.logo}" alt="${esc(b.fullName)}"></span>` : `<img src="${b.logo}" alt="${esc(b.fullName)}">`;
+
     app.innerHTML = `<div class="wrap cert-wrap">
       <div class="crumbs"><a href="#/my-learning">My learning</a> / Certificate</div>
-      <div class="certificate">
-        <div class="logos"><img src="assets/logos/gs-logo.png" alt="Global Supplements">${brandLogo}</div>
-        <div class="eyebrow">Global Supplements Academy</div>
-        <h1>Certificate of Completion</h1>
-        <p class="muted" style="margin:0">This certifies that</p>
-        <div class="name" id="cert-name">${esc(state.name || "Your Name")}</div>
-        <p class="muted" style="margin:0 0 6px">has successfully completed</p>
-        <div class="course">${esc(c.title)}</div>
-        <div class="foot">
-          <div><b>${date}</b>Date completed</div>
-          <div><b>${quizScore(c) != null ? quizScore(c) + "%" : "Pass"}</b>Assessment score</div>
-          <div><b>${certId}</b>Certificate ID</div>
+      <div class="cert-request">
+        <div>
+          <div class="eyebrow">Course complete</div>
+          <h1 style="text-transform:none;letter-spacing:0">Request your certificate</h1>
+          <p class="muted">Well done on completing <b>${esc(c.title)}</b>. To get your certificate, fill in a short form and we'll email it to you.</p>
+          <dl class="cert-summary">
+            <div><dt>Course</dt><dd>${esc(info.course)}</dd></div>
+            <div><dt>Brand</dt><dd>${esc(info.brand)}</dd></div>
+            <div><dt>Score</dt><dd>${esc(info.score)}</dd></div>
+            <div><dt>Completed</dt><dd>${esc(info.date)}</dd></div>
+            <div><dt>Reference</dt><dd>${esc(info.certId)}</dd></div>
+          </dl>
+          <ol class="cert-steps">
+            <li><b>Open the form.</b> Your course details are filled in for you.</li>
+            <li><b>Add your name and email</b>, then submit.</li>
+            <li><b>Check your inbox.</b> Your certificate (PDF) arrives within a few minutes.</li>
+          </ol>
+          <button class="btn" id="req">${I.award} Request my certificate</button>
+          <div id="req-msg">${certRequestedAt(c) ? `<div class="notice">${I.check} You opened the request form on ${new Date(certRequestedAt(c)).toLocaleDateString("en-GB", { day: "numeric", month: "long" })}. Not received it? Check your junk folder, or request it again.</div>` : ""}</div>
+          <p class="privacy-line">Your name and email are sent to Global Supplements through Microsoft Forms and used to issue your certificate. They are not stored on this website. See our <a href="#/privacy">privacy notice</a>.</p>
+        </div>
+        <div>
+          <p class="eyebrow" style="margin-bottom:10px">What your certificate looks like</p>
+          <div class="certificate sample">
+            <span class="sample-tag">Sample</span>
+            <div class="logos"><img src="assets/logos/gs-logo.png" alt="Global Supplements">${brandLogo}</div>
+            <div class="eyebrow">Global Supplements Academy</div>
+            <h1>Certificate of Completion</h1>
+            <p class="muted" style="margin:0">This certifies that</p>
+            <div class="name">Your Name</div>
+            <p class="muted" style="margin:0 0 6px">has successfully completed</p>
+            <div class="course">${esc(c.title)}</div>
+            <div class="foot">
+              <div><b>${esc(info.date)}</b>Date completed</div>
+              <div><b>${esc(info.score)}</b>Assessment score</div>
+              <div><b>${esc(info.certId)}</b>Reference</div>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="cert-tools">
-        <label class="sr-only" for="nm">Your name</label>
-        <input id="nm" placeholder="Type your name for the certificate" value="${esc(state.name)}">
-        <button class="btn" id="print">Print / save as PDF</button>
-      </div>
     </div>`;
-    const nm = document.getElementById("nm");
-    nm.oninput = () => {
-      state.name = nm.value.trim();
-      document.getElementById("cert-name").textContent = state.name || "Your Name";
-      save();
+
+    document.getElementById("req").onclick = () => {
+      const msg = document.getElementById("req-msg");
+      if (!url) {
+        msg.innerHTML = `<div class="notice warn">${I.bulb} <span><b>Demo mode:</b> the certificate form isn't connected yet. Once it's set up, this button opens the Microsoft Form with your course details filled in.</span></div>`;
+        return;
+      }
+      window.open(url, "_blank", "noopener");
+      if (quiz) setMod(c.id, quiz.id, { certRequestedAt: Date.now() });
+      msg.innerHTML = `<div class="notice">${I.check} <span>The form has opened in a new tab. Once you submit it, your certificate will be emailed to you. Didn't open? <a href="${esc(url)}" target="_blank" rel="noopener">Open the form here</a>.</span></div>`;
     };
-    document.getElementById("print").onclick = () => window.print();
+  }
+
+  /* ---------- Privacy ---------- */
+  function viewPrivacy() {
+    setBrand("gs");
+    setNav("");
+    app.innerHTML = `<div class="wrap prose">
+      <div class="crumbs"><a href="#/">Academy</a> / Privacy</div>
+      <h1>Privacy notice</h1>
+      <p class="draft-note">Draft for review by the Global Supplements data protection officer before launch.</p>
+
+      <h2>Your learning progress</h2>
+      <p>You don't need an account to use the Academy. Your course progress and quiz scores are saved in your web browser on this device, using your browser's local storage. That information is never sent to us or anyone else, and only you can see it.</p>
+      <p>Clearing your browser data, using private browsing or switching device will reset your progress. You can also reset it yourself at any time using <b>Reset demo progress</b> at the bottom of each page.</p>
+      <p>We store this information only because it is needed to provide the service you are using, so we don't ask for consent for it. The Academy does not use advertising or analytics cookies.</p>
+
+      <h2>Certificates</h2>
+      <p>When you complete a course, you can request a certificate by filling in a Microsoft Form. The form collects:</p>
+      <ul>
+        <li>your name and email address</li>
+        <li>the course, brand, score, completion date and certificate reference</li>
+        <li>optionally, your organisation</li>
+      </ul>
+      <p>We use this information to create and email your certificate, and to keep a record of certificates issued. The form is run by Global Supplements in its own Microsoft 365 account. We keep certificate records for <b>[retention period — to be confirmed]</b>.</p>
+      <p>If the form offers to send you news or marketing, that is a separate, optional choice. You don't need to agree to it to get your certificate.</p>
+
+      <h2>Your rights</h2>
+      <p>You can ask to see, correct or delete the information we hold about you. Contact <b>[data protection contact — to be confirmed]</b>.</p>
+    </div>`;
   }
 
   function viewNotFound() {
@@ -699,6 +783,7 @@
     else if (parts[0] === "course") viewCourse(parts[1], parts[2]);
     else if (parts[0] === "my-learning") viewLearning();
     else if (parts[0] === "certificate") viewCertificate(parts[1]);
+    else if (parts[0] === "privacy") viewPrivacy();
     else viewNotFound();
     updateNavCount();
   }
@@ -712,7 +797,7 @@
   document.querySelector("[data-reset]").addEventListener("click", (e) => {
     e.preventDefault();
     if (confirm("Reset all demo progress in this browser?")) {
-      state = { courses: {}, name: "" };
+      state = { courses: {} };
       save();
       location.hash = "#/";
       route();

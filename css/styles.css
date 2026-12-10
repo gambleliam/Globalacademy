@@ -491,3 +491,46 @@ body[data-brand="nutrilabs"] .slide.title-slide { background: linear-gradient(12
   .certificate { box-shadow: none; border: 0; max-width: none; }
   @page { size: A4 landscape; margin: 10mm; }
 }
+
+/* ---------- Certificate request ---------- */
+.demo-bar a { color: #fff; }
+.cert-request { display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px; align-items: start; }
+.cert-summary { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 22px 0; }
+.cert-summary div { background: var(--tint-2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+.cert-summary div:first-child { grid-column: 1 / -1; }
+.cert-summary dt { font-size: 0.72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.cert-summary dd { margin: 0; font-weight: 700; }
+.cert-steps { padding-left: 20px; margin: 0 0 24px; }
+.cert-steps li { margin-bottom: 8px; }
+.notice.warn { background: #fff6e0; color: #6b4b00; }
+.notice a { color: inherit; }
+.privacy-line { font-size: 0.82rem; color: var(--muted); margin-top: 18px; }
+.certificate.sample { aspect-ratio: 1.414/1; padding: 7%; }
+.certificate.sample .logos img { height: 28px; }
+.certificate.sample .logos .dark-tile img { height: 22px; }
+.certificate.sample h1 { font-size: 1.3rem; }
+.certificate.sample .name { font-size: 1.8rem; color: var(--muted); }
+.certificate.sample .course { font-size: 1rem; }
+.certificate.sample .foot { font-size: 0.72rem; }
+.certificate.sample .foot b { font-size: 0.82rem; }
+.sample-tag {
+  position: absolute; top: 34px; right: 34px; background: var(--accent); color: var(--accent-ink); font-size: 0.7rem; font-weight: 800;
+  letter-spacing: .12em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; z-index: 1;
+}
+
+/* ---------- Prose pages ---------- */
+.prose { max-width: 760px; padding-top: 40px; padding-bottom: 80px; }
+.prose h1 { font-size: 2.2rem; }
+.prose h2 { font-size: 1.3rem; margin-top: 32px; text-transform: none; letter-spacing: 0; }
+.prose li { margin-bottom: 6px; }
+.draft-note { background: #fff6e0; color: #6b4b00; padding: 10px 14px; border-radius: 10px; font-weight: 600; font-size: 0.9rem; }
+
+@media (max-width: 980px) {
+  .cert-request { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .certificate.sample { aspect-ratio: auto; padding: 44px 24px; }
+  .sample-tag { top: 28px; right: 28px; }
+}
+.notice svg { flex: none; }
+.toast:not(.show) { visibility: hidden; }

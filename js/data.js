@@ -14,6 +14,18 @@
  */
 
 window.ACADEMY = {
+  settings: {
+    /*
+     * Pre-filled Microsoft Forms link for certificate requests.
+     * See docs/certificate-setup.md. When creating the pre-filled link in
+     * Microsoft Forms, type these placeholders as the answers and the site
+     * swaps in the learner's real details:
+     *   __COURSE__  __BRAND__  __SCORE__  __DATE__  __CERTID__
+     * Leave empty to run in demo mode.
+     */
+    certificateFormUrl: "",
+  },
+
   brands: {
     naf: {
       id: "naf",
