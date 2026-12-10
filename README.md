@@ -16,10 +16,14 @@ python3 -m http.server 8000
 Then open http://localhost:8000.
 
 ## Edit content
-All courses, slides and quiz questions live in `js/data.js`.
-- **Videos:** set `youtubeId` (for example `"dQw4w9WgXcQ"`) or `src` (an `.mp4` URL). Leave both empty to show the demo placeholder player.
-- **Presentations:** each slide takes a `heading`, plus optional `body`, `bullets` and a `stat` callout.
-- **Quizzes:** each question takes the `q` text, `options`, the correct `answer` (counted from 0) and an `explain` line.
+Course content is written in Excel, with one workbook per course, in `content/courses/`. Start from `content/Course template.xlsx`. The guide for content authors and the steps for the site maintainer are in [docs/content-guide.md](docs/content-guide.md).
+
+```bash
+python3 tools/build_content.py --check   # check every workbook
+python3 tools/build_content.py           # rebuild js/courses.js
+```
+
+Don't edit `js/courses.js` by hand. The build regenerates it from the workbooks. Brand details and site settings are in `js/data.js`.
 
 ## Certificate requests
 Set `settings.certificateFormUrl` in `js/data.js` to the Microsoft Forms pre-filled link. Until it is set, the **Request my certificate** button shows a demo message. The full setup guide for the form and flow is in [docs/certificate-setup.md](docs/certificate-setup.md), and the certificate template is [docs/certificate-template.html](docs/certificate-template.html).

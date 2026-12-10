@@ -534,3 +534,6 @@ body[data-brand="nutrilabs"] .slide.title-slide { background: linear-gradient(12
 }
 .notice svg { flex: none; }
 .toast:not(.show) { visibility: hidden; }
+.slide.image-slide { padding: 0; background: #fff; }
+.slide.image-slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.slide.image-slide .slide-num { background: rgba(255,255,255,.85); padding: 2px 8px; border-radius: 999px; }

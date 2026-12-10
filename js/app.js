@@ -133,7 +133,7 @@
   function courseCard(c) {
     const b = brands[c.brand];
     const p = courseProgress(c);
-    const alt = c.id === "nvc-golden" ? " alt" : "";
+    const alt = c.brand === "nvc" && brandCourses("nvc").indexOf(c) % 2 ? " alt" : "";
     const chipLogo = c.brand === "nvc" ? "assets/logos/nvc-logo.png" : b.logo;
     return `<a class="course-card" href="#/course/${c.id}">
       <div class="cover ${c.brand}${alt}">
@@ -158,13 +158,24 @@
   /* ------------------------------------------------------------------ */
   /* Views                                                               */
   /* ------------------------------------------------------------------ */
+  // Decorative "recently viewed" card on the home page, drawn from real content.
+  function heroSamples() {
+    const picks = [["naf", "video", "#b8975a", 72], ["nvc", "presentation", "#4fbc84", 40], ["nutrilabs", "quiz", "#2563eb", 15]];
+    return picks.map(([b, t, col, pct]) => {
+      const m = brandCourses(b).flatMap((c) => c.modules).find((x) => x.type === t);
+      if (!m) return null;
+      const sub = t === "video" ? m.duration : t === "presentation" ? `${m.slides.length} slides` : `${m.questions.length} questions`;
+      return [t, col, esc(m.title), `${brands[b].name} · ${typeLabel[t]} · ${sub}`, pct];
+    }).filter(Boolean);
+  }
+
   function viewHome() {
     setBrand("gs");
     setNav("home");
     const totalMods = courses.reduce((n, c) => n + c.modules.length, 0);
     const totalQs = courses.reduce((n, c) => n + c.modules.filter((m) => m.type === "quiz").reduce((k, m) => k + m.questions.length, 0), 0);
     const inProg = courses.filter((c) => { const p = courseProgress(c); return p.done && !p.complete; });
-    const featured = [courses[0], courses[2], courses[4]];
+    const featured = Object.keys(brands).map((b) => brandCourses(b)[0]).filter(Boolean);
 
     app.innerHTML = `
       <section class="hero">
@@ -185,11 +196,7 @@
             </div>
           </div>
           <div class="hero-card" aria-hidden="true">
-            ${[
-              ["video", "#b8975a", "Inside the equine joint", "NAF · Video · 6:40", 72],
-              ["presentation", "#4fbc84", "The Happy Tummy Toolkit", "NVC · Presentation · 5 slides", 40],
-              ["quiz", "#2563eb", "Gastric protection assessment", "NutriLabs · Quiz · 5 questions", 15],
-            ].map(([t, col, title, sub, pct]) => `
+            ${heroSamples().map(([t, col, title, sub, pct]) => `
               <div class="mini"><div class="ic" style="background:${col};color:#fff">${I[t]}</div>
                 <div style="flex:1"><b>${title}</b><span>${sub}</span><div class="bar"><i style="width:${pct}%"></i></div></div></div>`).join("")}
           </div>
@@ -392,8 +399,12 @@
     let player;
     if (m.youtubeId) {
       player = `<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(m.youtubeId)}?rel=0" title="${esc(m.title)}" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>`;
+    } else if (m.vimeoId) {
+      const q = new URLSearchParams({ dnt: "1", title: "0", byline: "0", portrait: "0" });
+      if (m.vimeoHash) q.set("h", m.vimeoHash);
+      player = `<div class="player"><iframe src="https://player.vimeo.com/video/${encodeURIComponent(m.vimeoId)}?${q}" title="${esc(m.title)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>`;
     } else if (m.src) {
-      player = `<div class="player"><video controls preload="metadata" src="${esc(m.src)}"></video></div>`;
+      player = `<div class="player"><video controls preload="metadata" src="${esc(m.src)}">${m.captions ? `<track kind="captions" srclang="en" label="English" src="${esc(m.captions)}" default>` : ""}</video></div>`;
     } else {
       player = `<div class="player" id="mock-player">
         <div class="poster ${c.brand}">
@@ -412,7 +423,7 @@
       ${player}
       <div class="keypoints">
         <div><h3 style="text-transform:none;letter-spacing:0">About this video</h3><p class="muted">${esc(m.summary)}</p>
-          ${m.youtubeId || m.src ? `<button class="btn small dark" id="mark-watched" ${done ? "disabled" : ""}>${I.check} ${done ? "Watched" : "Mark as watched"}</button>` : ""}
+          ${m.youtubeId || m.vimeoId || m.src ? `<button class="btn small dark" id="mark-watched" ${done ? "disabled" : ""}>${I.check} ${done ? "Watched" : "Mark as watched"}</button>` : ""}
         </div>
         <div><h3 style="text-transform:none;letter-spacing:0">Key points</h3><ul>${m.keyPoints.map((k) => `<li>${I.check}<span>${esc(k)}</span></li>`).join("")}</ul></div>
       </div>
@@ -465,6 +476,9 @@
           <span class="slide-brand"><img src="${c.brand === "nvc" ? "assets/logos/nvc-logo-white.png" : b.logo}" alt=""></span>
           <div style="position:relative;z-index:1"><div class="eyebrow" style="margin-bottom:12px">Presentation</div><h2>${esc(s.heading)}</h2><p>${esc(s.body)}</p></div>
           <span class="slide-num">${n + 1} / ${slides.length}</span></div>`;
+      }
+      if (s.image) {
+        return `<div class="slide image-slide"><img src="${esc(s.image)}" alt="${esc(s.heading)}"><span class="slide-num">${n + 1} / ${slides.length}</span></div>`;
       }
       return `<div class="slide">
         <span class="stripe"></span>
@@ -747,6 +761,7 @@
       <p>You don't need an account to use the Academy. Your course progress and quiz scores are saved in your web browser on this device, using your browser's local storage. That information is never sent to us or anyone else, and only you can see it.</p>
       <p>Clearing your browser data, using private browsing or switching device will reset your progress. You can also reset it yourself at any time using <b>Reset demo progress</b> at the bottom of each page.</p>
       <p>We store this information only because it is needed to provide the service you are using, so we don't ask for consent for it. The Academy does not use advertising or analytics cookies.</p>
+      <p>Course videos are played using <b>[YouTube / Vimeo — to be confirmed]</b>, which may set its own cookies when you play a video. We use the privacy-enhanced settings these services offer.</p>
 
       <h2>Certificates</h2>
       <p>When you complete a course, you can request a certificate by filling in a Microsoft Form. The form collects:</p>
