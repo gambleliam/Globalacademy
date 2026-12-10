@@ -16,7 +16,8 @@ window.ACADEMY = {
      *   __COURSE__  __BRAND__  __SCORE__  __DATE__  __CERTID__
      * Leave empty to run in demo mode.
      */
-    certificateFormUrl: "",
+    certificateFormUrl:
+      "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=q1o_0F9d8UqWdOW6pZzwDw8Zv4HuLRNHn3KgATwpbrtURDExNzczWDMwMTAzVlVMOEZVVUo0MFFEUS4u&r3281a4505a6441bf89fb79ccc89fb123=__COURSE__&r4259febeed0d48ea97678f445e30a274=__BRAND__&r2bbe440eb8de41519b3a984fc341a25d=__SCORE__&r32b8711d00054c6eb8d2e5c1deac7e67=__DATE__&refad225f2624421d97ac00fc6d8e8f8b=__CERTID__",
   },
 
   brands: {
