@@ -57,7 +57,8 @@ SLIDE_COLS = [
     ("Bullet 6", 30, None),
     ("Key stat value", 14, "Optional large number, for example 60% or 16 hrs."),
     ("Key stat label", 34, "What the number means. Must be referenceable - include the source in your notes."),
-    ("Slide image file", 24, "Optional. File name of a PNG/JPG exported from PowerPoint (16:9). If used, the image is shown instead of the text."),
+    ("Slide image file", 24, "Optional. File name of an image saved in assets/courses/<course id>/ (PNG, JPG, WebP or SVG). With text, the image sits beside the text (or above it, if it's a wide image such as a feeding chart). On its own, it fills the slide."),
+    ("Image description", 34, "Optional. Describes the image for screen readers, e.g. what a chart shows. If blank, the heading is used."),
 ]
 QUESTION_COLS = [
     ("Module no.", 11, "Position of this quiz in the course. Every question in the same quiz uses the same number."),
@@ -81,6 +82,7 @@ COURSE_FIELDS = [
     ("Summary", "One or two sentences shown on the course card."),
     ("Pass mark (%)", "Quiz pass mark. Usually 80."),
     ("Display order", "Optional number. Lower numbers appear first within the brand."),
+    ("Cover image", "Optional. File name of the picture for the course card, saved in assets/courses/<course id>/. Cut-outs with a transparent background, or wide photos, work best."),
     ("Content owner", "Name of the person responsible for this course. Not shown on the site."),
     ("Approved by / date", "Technical or regulatory sign-off. Not shown on the site."),
 ]
@@ -103,7 +105,7 @@ START_HERE = [
     ("- Write in UK English. Keep slide text short - the slides are viewed on phones too.", None),
     ("- Every product claim and statistic must be approved before the course goes live. Record sign-off on the Course tab.", None),
     ("- Videos: upload to YouTube or Vimeo (unlisted) and paste the link. MP4, 1920x1080, ideally 2-8 minutes, with captions.", None),
-    ("- Slide images: export from PowerPoint as PNG (File > Export > PNG), 16:9, and send them with the workbook.", None),
+    ("- Images: pack shots, illustrations and charts can go on any slide (Slide image file column), and the course card can have a cover picture (Course tab). Send the image files with the workbook. Whole PowerPoint slides can be exported as PNG (File > Export) and used on their own.", None),
     ("", None),
     ("The full guide is in docs/content-guide.md in the website repository.", None),
 ]
@@ -195,6 +197,7 @@ def _fill(wb, c):
         "Summary": c.get("summary", ""),
         "Pass mark (%)": str(round(next((m["passMark"] for m in c["modules"] if m["type"] == "quiz"), 0.8) * 100)),
         "Display order": str(c.get("order", "")),
+        "Cover image": c.get("cover", "").split("/")[-1],
     }
     wc = wb["Course"]
     for r in range(2, wc.max_row + 1):
@@ -214,7 +217,7 @@ def _fill(wb, c):
             for s_i, s in enumerate(m["slides"], start=1):
                 bl = (s.get("bullets") or []) + [""] * 6
                 st = s.get("stat") or {}
-                row = [str(n), m["title"] if s_i == 1 else "", str(s_i), s.get("heading", ""), s.get("body", "")] + bl[:6] + [st.get("value", ""), st.get("label", ""), s.get("image", "")]
+                row = [str(n), m["title"] if s_i == 1 else "", str(s_i), s.get("heading", ""), s.get("body", "")] + bl[:6] + [st.get("value", ""), st.get("label", ""), s.get("image", "").split("/")[-1], s.get("alt", "")]
                 for col, v in enumerate(row, start=1):
                     wb["Slides"].cell(row=sr, column=col, value=v or None)
                 sr += 1

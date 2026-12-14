@@ -53,19 +53,29 @@ Number your modules **1, 2, 3...** in the **Module no.** column. The numbers set
 - **Don't** email large video files, or use SharePoint or Stream links. Learners outside the company can't play those.
 - **No video ready yet?** Leave the link blank. The site shows a placeholder until you add one.
 
-## Using your own PowerPoint slides
+## Pictures: pack shots, illustrations and charts
 
-Typing slides into the workbook is recommended: they automatically match the brand, work well on phones and are easy to update. For slides with diagrams or complex layouts, you can use PowerPoint instead:
+Pictures make courses much easier to follow. You can add them in two places.
 
-1. In PowerPoint, go to **File → Export → PNG**, using a 16:9 slide size.
-2. In the Slides tab, fill in the **heading** (used for accessibility) and put the image's **file name** in **Slide image file**, for example `Slide3.png`.
-3. Send the image files with the workbook.
+**On a slide.** Put the picture's file name in the **Slide image file** column of the Slides tab, for example `mobility.jpg`. The site lays it out for you:
 
-You can mix typed slides and image slides in one presentation.
+- **Picture plus text:** the picture sits beside the text. Pack shots, illustrations and diagrams work well like this.
+- **Wide picture plus text**, such as a feeding chart: the picture goes underneath the text.
+- **Picture with no text:** the picture fills the slide. Use this for a whole slide exported from PowerPoint (**File → Export → PNG**, 16:9) or for a large product line-up.
+
+Fill in **Image description** to say what the picture shows, for people using screen readers. For a chart, give the information in it, for example "Feeding chart: up to 10kg, 1 chew; 11–20kg, 2 chews…". If you leave it blank, the slide heading is used.
+
+**On the course card.** Put a file name in **Cover image** on the Course tab. Cut-outs on a transparent background (PNG or WebP) sit on the brand colour. Wide photos (JPG) fill the card.
+
+Picture tips:
+
+- Use PNG, JPG, WebP or SVG. Keep each file under about 300KB. Photos around 1200 pixels wide are plenty.
+- Pack shots, feeding charts and illustrations from approved brand materials are ideal. Make sure anything on a pack or chart is approved wording.
+- Send the picture files with the workbook.
 
 ## Sending it in
 
-Email the workbook, plus any slide images, to the site maintainer. They run an automatic check that catches common mistakes, such as a missing correct answer or a gap in module numbers. If anything needs fixing, you'll get a list pointing to the exact tab and row, for example:
+Email the workbook, plus any pictures, to the site maintainer. They run an automatic check that catches common mistakes, such as a missing correct answer or a gap in module numbers. If anything needs fixing, you'll get a list pointing to the exact tab and row, for example:
 
 > *Questions row 4: the correct answer is D but answer D is empty*
 
@@ -75,7 +85,7 @@ You'll see a preview of the course before it goes live. To change a live course,
 
 ## For the site maintainer
 
-1. Save the workbook in `content/courses/`. Put any slide images or caption files in `assets/courses/<course-id>/`.
+1. Save the workbook in `content/courses/`. Put any pictures or caption files in `assets/courses/<course-id>/`.
 2. Run the check, then the build:
    ```bash
    python3 tools/build_content.py --check

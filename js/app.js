@@ -98,6 +98,13 @@
       <circle cx="40" cy="170" r="8" fill="#93c0ff" opacity=".6"/><circle cx="62" cy="182" r="4" fill="#93c0ff" opacity=".6"/>
     </svg>`;
   }
+  // Course cover picture if the workbook gives one, otherwise the brand art.
+  // Photos (.jpg) fill the cover; cut-outs and drawings sit on the brand colour.
+  function coverArt(c) {
+    if (!c.cover) return art(c.brand);
+    const photo = /\.jpe?g$/i.test(c.cover);
+    return `<img class="cover-img ${photo ? "photo" : "cutout"}" src="${esc(c.cover)}" alt="" loading="lazy">`;
+  }
   function star(cx, cy, r) {
     const pts = [];
     for (let i = 0; i < 10; i++) {
@@ -139,7 +146,7 @@
     return `<a class="course-card" href="#/course/${c.id}">
       <div class="cover ${c.brand}${alt}">
         <span class="brand-chip"><img src="${chipLogo}" alt="${esc(b.fullName)}"></span>
-        ${art(c.brand)}
+        ${coverArt(c)}
         <span class="tag">${esc(c.level)}</span>
       </div>
       <div class="body">
@@ -339,6 +346,7 @@
       const first = c.modules.find((x) => !modState(c.id, x.id).done) || c.modules[0];
       panel = `
         <div class="crumbs"><a href="#/">Academy</a> / <a href="#/brand/${b.id}">${esc(b.fullName)}</a> / ${esc(c.title)}</div>
+        ${c.cover ? `<div class="cover course-banner ${c.brand}${c.brand === "nvc" && brandCourses("nvc").indexOf(c) % 2 ? " alt" : ""}">${coverArt(c)}</div>` : ""}
         <div class="eyebrow">${esc(c.level)} course</div>
         <h1>${esc(c.title)}</h1>
         <p style="font-size:1.1rem" class="muted">${esc(c.summary)}</p>
@@ -478,16 +486,22 @@
           <div style="position:relative;z-index:1"><div class="eyebrow" style="margin-bottom:12px">Presentation</div><h2>${esc(s.heading)}</h2><p>${esc(s.body)}</p></div>
           <span class="slide-num">${n + 1} / ${slides.length}</span></div>`;
       }
-      if (s.image) {
-        return `<div class="slide image-slide"><img src="${esc(s.image)}" alt="${esc(s.heading)}"><span class="slide-num">${n + 1} / ${slides.length}</span></div>`;
+      const hasText = s.body || s.bullets || s.stat;
+      if (s.image && !hasText) {
+        return `<div class="slide image-slide"><img src="${esc(s.image)}" alt="${esc(s.alt || s.heading)}"><span class="slide-num">${n + 1} / ${slides.length}</span></div>`;
       }
-      return `<div class="slide">
-        <span class="stripe"></span>
-        <span class="slide-brand"><img src="${c.brand === "naf" || c.brand === "nutrilabs" ? "assets/logos/gs-logo.png" : logo}" alt=""></span>
+      // With an image: wide images (charts, range shots) go under the text, others beside it.
+      const layout = !s.image ? "" : (s.ratio || 1) >= 1.9 ? " media-wide" : " media-side";
+      const kind = !s.image ? "" : /\.svg$/i.test(s.image) ? " diagram" : /\.jpe?g$/i.test(s.image) && (s.ratio || 1) < 1 ? " photo" : "";
+      const text = `
         <h2>${esc(s.heading)}</h2>
         ${s.body ? `<p>${esc(s.body)}</p>` : ""}
         ${s.bullets ? `<ul>${s.bullets.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
-        ${s.stat ? `<div class="stat"><b>${esc(s.stat.value)}</b><span>${esc(s.stat.label)}</span></div>` : ""}
+        ${s.stat ? `<div class="stat"><b>${esc(s.stat.value)}</b><span>${esc(s.stat.label)}</span></div>` : ""}`;
+      return `<div class="slide${layout}${kind}">
+        <span class="stripe"></span>
+        <span class="slide-brand"><img src="${c.brand === "naf" || c.brand === "nutrilabs" ? "assets/logos/gs-logo.png" : logo}" alt=""></span>
+        ${s.image ? `<div class="slide-text">${text}</div><figure class="slide-media"><img src="${esc(s.image)}" alt="${esc(s.alt || s.heading)}"></figure>` : text}
         <span class="slide-num">${n + 1} / ${slides.length}</span></div>`;
     }
 

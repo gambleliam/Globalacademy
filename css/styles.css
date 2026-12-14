@@ -558,3 +558,31 @@ body[data-brand="nutrilabs"] .slide.title-slide { background: linear-gradient(12
 .prize-draw p { margin: 0 0 6px; }
 .prize-draw small { color: #6b4b00; font-size: 0.8rem; }
 .prize-draw a { color: inherit; }
+
+/* ---- Course cover pictures ---- */
+.cover .cover-img { position: absolute; pointer-events: none; }
+.cover .cover-img.cutout { right: 4%; top: 6%; height: 88%; width: 62%; object-fit: contain; object-position: right center; filter: drop-shadow(0 8px 14px rgba(20, 18, 40, .18)); }
+.cover .cover-img.photo { inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cover .brand-chip, .cover .tag { z-index: 2; }
+.course-banner { position: relative; height: 220px; border-radius: var(--radius); overflow: hidden; margin: 6px 0 22px; }
+.course-banner .cover-img.cutout { right: 6%; width: 70%; }
+
+/* ---- Slides with images ---- */
+.slide.media-side { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 5%; align-items: center; }
+.slide.media-side .slide-text > :first-child { margin-top: 0; }
+.slide-media { margin: 0; display: flex; align-items: center; justify-content: center; min-width: 0; }
+.slide-media img { display: block; max-width: 100%; max-height: 330px; width: auto; height: auto; object-fit: contain; }
+.slide.photo .slide-media img { width: 100%; max-height: 340px; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 92%; border-radius: 18px; box-shadow: 0 10px 26px rgba(20, 18, 40, .16); }
+.slide.media-wide .slide-media { margin-top: 18px; }
+.slide.media-wide .slide-media img { max-height: 260px; border-radius: 10px; }
+@media (max-width: 720px) {
+  .slide.media-side { display: flex; flex-direction: column-reverse; align-items: stretch; gap: 14px; }
+  .slide-media img { max-height: 180px; }
+  .slide.photo .slide-media img { aspect-ratio: 16 / 10; max-height: 190px; object-position: 50% 78%; }
+  .slide.media-wide .slide-media img { max-height: none; width: 100%; }
+  .course-banner { height: 160px; }
+}
+.slide.diagram { grid-template-columns: minmax(0, .75fr) minmax(0, 1.5fr); gap: 4%; }
+.slide.diagram .slide-media img { width: 100%; max-height: 360px; }
+.slide.media-side .stat, .slide.media-wide .stat { position: static; text-align: left; max-width: none; margin-top: 16px; }
+@media (max-width: 720px) { .slide.media-side .stat, .slide.media-wide .stat { display: block; } }

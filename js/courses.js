@@ -266,6 +266,7 @@ window.ACADEMY.courses = [
     "minutes": 15,
     "audience": "Retail teams, groomers & veterinary practice staff",
     "summary": "Who we are, how our supplements are made, the range at a glance, and how to recommend it responsibly.",
+    "cover": "assets/courses/nvc-welcome/cover.webp",
     "modules": [
       {
         "type": "presentation",
@@ -273,7 +274,10 @@ window.ACADEMY.courses = [
         "slides": [
           {
             "heading": "Shaping the future of proactive pet care",
-            "body": "Natural VetCare is a simple, everyday wellness range that helps owners care for their dogs proactively, not just when something goes wrong."
+            "body": "Natural VetCare is a simple, everyday wellness range that helps owners care for their dogs proactively, not just when something goes wrong.",
+            "image": "assets/courses/nvc-welcome/range.webp",
+            "alt": "The Natural VetCare range of nine products",
+            "ratio": 2.36
           },
           {
             "heading": "Our three promises",
@@ -311,6 +315,12 @@ window.ACADEMY.courses = [
         "type": "presentation",
         "title": "The range at a glance",
         "slides": [
+          {
+            "heading": "The Natural VetCare range",
+            "image": "assets/courses/nvc-welcome/range.webp",
+            "alt": "The nine Natural VetCare products",
+            "ratio": 2.36
+          },
           {
             "heading": "Shop by need",
             "body": "The range is organised around everyday needs, so it's easy to match a product to a dog and an owner's goals.",
@@ -358,7 +368,10 @@ window.ACADEMY.courses = [
           },
           {
             "heading": "Always fed by bodyweight",
-            "body": "Every product is fed according to the dog's weight. Check the pack each time, and never exceed the recommended amount."
+            "body": "Every product is fed according to the dog's weight. Check the pack each time, and never exceed the recommended amount.",
+            "image": "assets/courses/nvc-welcome/feeding-chart-mobility.jpg",
+            "alt": "Example feeding chart, for Mobility: up to 10kg, 1 chew; 11–20kg, 2 chews; 21–30kg, 3 chews; 31–40kg, 4 chews; 41kg and over, 5 chews.",
+            "ratio": 2.24
           }
         ],
         "id": "m2"
@@ -387,7 +400,10 @@ window.ACADEMY.courses = [
           },
           {
             "heading": "Firmapoo is different",
-            "body": "Firmapoo is a complementary dietetic feed with one approved use: For during periods of, and recovery from, acute diarrhoea. Use exactly this wording when you describe what it's for."
+            "body": "Firmapoo is a complementary dietetic feed with one approved use: For during periods of, and recovery from, acute diarrhoea. Use exactly this wording when you describe what it's for.",
+            "image": "assets/courses/nvc-welcome/firmapoo-pack.webp",
+            "alt": "Firmapoo paste syringe and pack",
+            "ratio": 2.54
           },
           {
             "heading": "When to suggest a vet",
@@ -504,6 +520,7 @@ window.ACADEMY.courses = [
     "minutes": 20,
     "audience": "Retail teams, groomers & veterinary practice staff",
     "summary": "How the dog's gut works, daily digestive support with Gut Balance, and how to recommend Firmapoo correctly.",
+    "cover": "assets/courses/nvc-gut-health/cover.webp",
     "modules": [
       {
         "type": "presentation",
@@ -552,7 +569,10 @@ window.ACADEMY.courses = [
         "slides": [
           {
             "heading": "What is Gut Balance?",
-            "body": "A daily, vet-formulated chew packed with prebiotics, probiotics and postbiotics, supporting gut balance and healthy stool consistency for everyday wellbeing."
+            "body": "A daily, vet-formulated chew packed with prebiotics, probiotics and postbiotics, supporting gut balance and healthy stool consistency for everyday wellbeing.",
+            "image": "assets/courses/nvc-gut-health/gut-balance.jpg",
+            "alt": "Gut Balance pack",
+            "ratio": 0.56
           },
           {
             "heading": "Key benefits",
@@ -571,7 +591,10 @@ window.ACADEMY.courses = [
               "L-Glutamine: maintains the intestinal barrier",
               "Chamomile, marshmallow root & ginger: natural botanicals for digestive comfort",
               "B vitamins: support energy metabolism"
-            ]
+            ],
+            "image": "assets/courses/nvc-gut-health/gut-illustration.webp",
+            "alt": "Illustration of a running dog showing the digestive tract",
+            "ratio": 1.52
           },
           {
             "heading": "Who it suits",
@@ -585,13 +608,9 @@ window.ACADEMY.courses = [
           {
             "heading": "Feeding Gut Balance",
             "body": "Square-shaped chews, given daily by bodyweight. 50 x 4.5g chews per pack.",
-            "bullets": [
-              "Up to 10kg: 1 chew a day",
-              "11–20kg: 2 chews a day",
-              "21–30kg: 3 chews a day",
-              "31–40kg: 4 chews a day",
-              "41kg+: 5 chews a day"
-            ]
+            "image": "assets/courses/nvc-gut-health/feeding-gut-balance.jpg",
+            "alt": "Feeding chart. Up to 10kg: 1 chew a day; 11–20kg: 2 chews a day; 21–30kg: 3 chews a day; 31–40kg: 4 chews a day; 41kg+: 5 chews a day.",
+            "ratio": 2.24
           }
         ],
         "id": "m2"
@@ -602,7 +621,10 @@ window.ACADEMY.courses = [
         "slides": [
           {
             "heading": "What is Firmapoo?",
-            "body": "A complementary dietetic feed for dogs, in an easy-to-use paste syringe. Available in 15ml, 30ml and 60ml sizes."
+            "body": "A complementary dietetic feed for dogs, in an easy-to-use paste syringe. Available in 15ml, 30ml and 60ml sizes.",
+            "image": "assets/courses/nvc-gut-health/firmapoo.jpg",
+            "alt": "Firmapoo paste syringes",
+            "ratio": 0.56
           },
           {
             "heading": "Its approved use",
@@ -627,16 +649,13 @@ window.ACADEMY.courses = [
           {
             "heading": "How to feed Firmapoo",
             "body": "Give twice daily, by bodyweight, for 1 to 7 days.",
-            "bullets": [
-              "Up to 10kg: 3ml",
-              "11–20kg: 6ml",
-              "21–30kg: 9ml",
-              "31–40kg: 12ml"
-            ],
             "stat": {
               "value": "1–7",
               "label": "days of feeding"
-            }
+            },
+            "image": "assets/courses/nvc-gut-health/feeding-firmapoo.jpg",
+            "alt": "Feeding chart. Up to 10kg: 3ml; 11–20kg: 6ml; 21–30kg: 9ml; 31–40kg: 12ml.",
+            "ratio": 1.99
           },
           {
             "heading": "Important to know",
@@ -775,6 +794,7 @@ window.ACADEMY.courses = [
     "minutes": 25,
     "audience": "Retail teams, groomers & veterinary practice staff",
     "summary": "Supporting joints at every age, and choosing between Mobility, Comfort and Age Well.",
+    "cover": "assets/courses/nvc-joints/cover.webp",
     "modules": [
       {
         "type": "presentation",
@@ -783,6 +803,13 @@ window.ACADEMY.courses = [
           {
             "heading": "Movement is happiness",
             "body": "Walks, play and zoomies are a big part of a dog's life. Supporting joints proactively helps dogs stay active and enjoy the things they love."
+          },
+          {
+            "heading": "Inside a joint",
+            "body": "Where two bones meet, a smooth layer of cartilage covers their ends and synovial fluid helps them move easily against each other. The joint capsule holds it all together.",
+            "image": "assets/courses/nvc-joints/inside-a-joint.svg",
+            "alt": "Diagram of a joint: two bones, each capped with cartilage, with synovial fluid between them, enclosed by the joint capsule.",
+            "ratio": 1.6
           },
           {
             "heading": "Dogs that may benefit from joint support",
@@ -823,7 +850,10 @@ window.ACADEMY.courses = [
         "slides": [
           {
             "heading": "What is Mobility?",
-            "body": "Our most comprehensive joint chew, supporting joint flexibility, strength and long-term mobility, so every step, jump and play is full of life."
+            "body": "Our most comprehensive joint chew, supporting joint flexibility, strength and long-term mobility, so every step, jump and play is full of life.",
+            "image": "assets/courses/nvc-joints/mobility.jpg",
+            "alt": "Mobility pack",
+            "ratio": 0.8
           },
           {
             "heading": "Key benefits",
@@ -842,7 +872,10 @@ window.ACADEMY.courses = [
               "Native Type II collagen",
               "Hydrolysed collagen",
               "Hyaluronic acid and omega-3s: support joint lubrication"
-            ]
+            ],
+            "image": "assets/courses/nvc-joints/mobility-illustration.webp",
+            "alt": "Illustration of a dog showing its skeleton and joints",
+            "ratio": 1.29
           },
           {
             "heading": "The whole structure",
@@ -854,13 +887,9 @@ window.ACADEMY.courses = [
           {
             "heading": "Feeding Mobility",
             "body": "Bone-shaped chews, given daily by bodyweight. Suitable for dogs of every size and life stage, and can be fed alongside other supplements. 50 x 4.5g chews per pack.",
-            "bullets": [
-              "Up to 10kg: 1 chew a day",
-              "11–20kg: 2 chews a day",
-              "21–30kg: 3 chews a day",
-              "31–40kg: 4 chews a day",
-              "41kg+: 5 chews a day"
-            ]
+            "image": "assets/courses/nvc-joints/feeding-mobility.jpg",
+            "alt": "Feeding chart. Up to 10kg: 1 chew a day; 11–20kg: 2 chews a day; 21–30kg: 3 chews a day; 31–40kg: 4 chews a day; 41kg+: 5 chews a day.",
+            "ratio": 2.24
           }
         ],
         "id": "m2"
@@ -875,7 +904,10 @@ window.ACADEMY.courses = [
             "stat": {
               "value": "60%+",
               "label": "EPA and DHA, more than double standard fish oils"
-            }
+            },
+            "image": "assets/courses/nvc-joints/comfort.jpg",
+            "alt": "Comfort oil bottle",
+            "ratio": 0.56
           },
           {
             "heading": "Not all omega-3s are the same",
@@ -907,14 +939,9 @@ window.ACADEMY.courses = [
           {
             "heading": "Feeding Comfort",
             "body": "A 100ml oil, added to food daily by bodyweight using the syringe. A 100ml bottle lasts a 20kg dog 50 days.",
-            "bullets": [
-              "Up to 5kg: 0.5ml",
-              "6–10kg: 1ml",
-              "11–20kg: 2ml",
-              "21–30kg: 3ml",
-              "31–40kg: 4ml",
-              "41kg+: 5ml"
-            ]
+            "image": "assets/courses/nvc-joints/feeding-comfort.jpg",
+            "alt": "Feeding chart. Up to 5kg: 0.5ml; 6–10kg: 1ml; 11–20kg: 2ml; 21–30kg: 3ml; 31–40kg: 4ml; 41kg+: 5ml.",
+            "ratio": 2.24
           }
         ],
         "id": "m3"
@@ -925,7 +952,10 @@ window.ACADEMY.courses = [
         "slides": [
           {
             "heading": "What is Age Well?",
-            "body": "Holistic daily support for healthy ageing, energy and vitality, helping older dogs stay active, playful and happy."
+            "body": "Holistic daily support for healthy ageing, energy and vitality, helping older dogs stay active, playful and happy.",
+            "image": "assets/courses/nvc-joints/age-well.jpg",
+            "alt": "Age Well pack",
+            "ratio": 0.56
           },
           {
             "heading": "Key benefits",
@@ -942,7 +972,10 @@ window.ACADEMY.courses = [
               "L-carnitine and omega-3s: energy metabolism and brain function",
               "Hawthorn: heart health and circulation",
               "Melofeed® and Immortality Herb: antioxidant support"
-            ]
+            ],
+            "image": "assets/courses/nvc-joints/age-well-illustration.webp",
+            "alt": "Illustration of a senior dog showing its brain, heart and joints",
+            "ratio": 1.32
           },
           {
             "heading": "Who it suits",
@@ -955,13 +988,9 @@ window.ACADEMY.courses = [
           {
             "heading": "Feeding Age Well",
             "body": "Heart-shaped chews, given daily by bodyweight. 50 x 4.5g chews per pack.",
-            "bullets": [
-              "Up to 10kg: 1 chew a day",
-              "11–20kg: 2 chews a day",
-              "21–30kg: 3 chews a day",
-              "31–40kg: 4 chews a day",
-              "41kg+: 5 chews a day"
-            ]
+            "image": "assets/courses/nvc-joints/feeding-age-well.jpg",
+            "alt": "Feeding chart. Up to 10kg: 1 chew a day; 11–20kg: 2 chews a day; 21–30kg: 3 chews a day; 31–40kg: 4 chews a day; 41kg+: 5 chews a day.",
+            "ratio": 2.24
           },
           {
             "heading": "Which one?",
@@ -1091,6 +1120,7 @@ window.ACADEMY.courses = [
     "minutes": 30,
     "audience": "Retail teams, groomers & veterinary practice staff",
     "summary": "Everyday support for vitality, teeth, skin and coat, and calm behaviour with Daily Multivit, Daily Dental, Dog Skin and Calm & Settle.",
+    "cover": "assets/courses/nvc-daily/cover.jpg",
     "modules": [
       {
         "type": "presentation",
@@ -1098,7 +1128,10 @@ window.ACADEMY.courses = [
         "slides": [
           {
             "heading": "What is Daily Multivit?",
-            "body": "A comprehensive, vet-formulated multivitamin chew that supports the immune system, bones, muscles, coat and daily energy."
+            "body": "A comprehensive, vet-formulated multivitamin chew that supports the immune system, bones, muscles, coat and daily energy.",
+            "image": "assets/courses/nvc-daily/daily-multivit.jpg",
+            "alt": "Daily Multivit pack",
+            "ratio": 0.56
           },
           {
             "heading": "Comprehensive vitamins and minerals",
@@ -1114,7 +1147,10 @@ window.ACADEMY.courses = [
             "bullets": [
               "Postbiotics, Melofeed® and shiitake mushrooms: immune and gut health, and antioxidants",
               "Prebiotics and probiotics: healthy gut flora"
-            ]
+            ],
+            "image": "assets/courses/nvc-daily/multivit-illustration.webp",
+            "alt": "Illustration of a walking dog",
+            "ratio": 1.41
           },
           {
             "heading": "Who it suits",
@@ -1127,13 +1163,9 @@ window.ACADEMY.courses = [
           {
             "heading": "Feeding Daily Multivit",
             "body": "Star-shaped chews, given daily by bodyweight. 50 x 4.5g chews per pack.",
-            "bullets": [
-              "Up to 10kg: 1 chew a day",
-              "11–20kg: 2 chews a day",
-              "21–30kg: 3 chews a day",
-              "31–40kg: 4 chews a day",
-              "41kg+: 5 chews a day"
-            ]
+            "image": "assets/courses/nvc-daily/feeding-multivit.jpg",
+            "alt": "Feeding chart. Up to 10kg: 1 chew a day; 11–20kg: 2 chews a day; 21–30kg: 3 chews a day; 31–40kg: 4 chews a day; 41kg+: 5 chews a day.",
+            "ratio": 2.98
           }
         ],
         "id": "m1"
@@ -1144,7 +1176,10 @@ window.ACADEMY.courses = [
         "slides": [
           {
             "heading": "Why daily dental care?",
-            "body": "Plaque is a sticky film that forms on teeth every day. If it isn't removed, it can harden into tartar, which can't be brushed away at home."
+            "body": "Plaque is a sticky film that forms on teeth every day. If it isn't removed, it can harden into tartar, which can't be brushed away at home.",
+            "image": "assets/courses/nvc-daily/tooth-diagram.svg",
+            "alt": "Diagram of a tooth: enamel, the hard outer layer; plaque, a soft film that forms daily; tartar, hardened plaque at the gum line; gum; root.",
+            "ratio": 1.6
           },
           {
             "heading": "A good dental routine",
@@ -1162,7 +1197,10 @@ window.ACADEMY.courses = [
               "Helps target plaque and tartar",
               "Supports healthy gums and teeth",
               "Promotes fresh breath naturally"
-            ]
+            ],
+            "image": "assets/courses/nvc-daily/daily-dental.jpg",
+            "alt": "Daily Dental pack",
+            "ratio": 0.56
           },
           {
             "heading": "Key ingredients",
@@ -1170,18 +1208,17 @@ window.ACADEMY.courses = [
               "Ascophyllum nodosum: a natural brown seaweed",
               "Postbiotics, including EpiCor®: support a balanced oral microbiome",
               "Chlorella and spirulina: microalgae providing antioxidants"
-            ]
+            ],
+            "image": "assets/courses/nvc-daily/dental-illustration.webp",
+            "alt": "Illustration of a dog with its mouth open",
+            "ratio": 0.84
           },
           {
             "heading": "Feeding Daily Dental",
             "body": "A 200g pack of granules, given daily by bodyweight. One level 1ml scoop holds 0.76g.",
-            "bullets": [
-              "Up to 10kg: 1 scoop",
-              "11–20kg: 2 scoops",
-              "21–30kg: 3 scoops",
-              "31–40kg: 4 scoops",
-              "41kg+: 5 scoops"
-            ]
+            "image": "assets/courses/nvc-daily/feeding-dental.jpg",
+            "alt": "Feeding chart. Up to 10kg: 1 scoop; 11–20kg: 2 scoops; 21–30kg: 3 scoops; 31–40kg: 4 scoops; 41kg+: 5 scoops.",
+            "ratio": 2.24
           }
         ],
         "id": "m2"
@@ -1192,7 +1229,10 @@ window.ACADEMY.courses = [
         "slides": [
           {
             "heading": "What is Dog Skin?",
-            "body": "A plant-based omega oil that supports healthy skin and a full, shiny coat, working from the inside out."
+            "body": "A plant-based omega oil that supports healthy skin and a full, shiny coat, working from the inside out.",
+            "image": "assets/courses/nvc-daily/dog-skin.jpg",
+            "alt": "Dog Skin oil bottle",
+            "ratio": 0.56
           },
           {
             "heading": "Key benefits",
@@ -1202,7 +1242,10 @@ window.ACADEMY.courses = [
               "Promotes a healthy, full, shiny coat",
               "DHA supports brain and eye health",
               "Vitamin E: antioxidant support"
-            ]
+            ],
+            "image": "assets/courses/nvc-daily/skin-and-coat.svg",
+            "alt": "Diagram of skin and coat: coat; epidermis, the skin barrier; dermis with hair follicles and oil glands; fat layer.",
+            "ratio": 1.6
           },
           {
             "heading": "A specific ratio of omegas for skin",
@@ -1225,13 +1268,9 @@ window.ACADEMY.courses = [
           {
             "heading": "Feeding Dog Skin",
             "body": "A 100ml oil, added to food daily by bodyweight using the syringe. A 100ml bottle lasts a 20kg dog 50 days.",
-            "bullets": [
-              "Up to 10kg: 1ml",
-              "11–20kg: 2ml",
-              "21–30kg: 3ml",
-              "31–40kg: 4ml",
-              "41kg+: 5ml"
-            ]
+            "image": "assets/courses/nvc-daily/feeding-dog-skin.jpg",
+            "alt": "Feeding chart. Up to 10kg: 1ml; 11–20kg: 2ml; 21–30kg: 3ml; 31–40kg: 4ml; 41kg+: 5ml.",
+            "ratio": 2.05
           }
         ],
         "id": "m3"
@@ -1242,7 +1281,10 @@ window.ACADEMY.courses = [
         "slides": [
           {
             "heading": "What is Calm & Settle?",
-            "body": "A natural, vet-formulated chew that helps encourage relaxed behaviour and supports a positive mood. It's non-sedative, so dogs stay alert, playful and themselves."
+            "body": "A natural, vet-formulated chew that helps encourage relaxed behaviour and supports a positive mood. It's non-sedative, so dogs stay alert, playful and themselves.",
+            "image": "assets/courses/nvc-daily/calm-settle.jpg",
+            "alt": "Calm & Settle pack",
+            "ratio": 0.56
           },
           {
             "heading": "Moments dogs can find challenging",
@@ -1263,7 +1305,10 @@ window.ACADEMY.courses = [
               "Magnesium and B vitamins: nervous system balance",
               "Omega-3s: mental function and wellbeing",
               "Postbiotics, prebiotic FOS and L-glutamine: gut-brain support"
-            ]
+            ],
+            "image": "assets/courses/nvc-daily/calm-illustration.webp",
+            "alt": "Illustration of a sitting dog showing its brain and gut",
+            "ratio": 1.08
           },
           {
             "heading": "Daily or occasional",
@@ -1272,13 +1317,9 @@ window.ACADEMY.courses = [
           {
             "heading": "Feeding Calm & Settle",
             "body": "Circle-shaped chews, given daily by bodyweight. Note the weight bands are different from the other chews. 50 x 4.5g chews per pack.",
-            "bullets": [
-              "Up to 9kg: 1 chew",
-              "10–18kg: 2 chews",
-              "19–27kg: 3 chews",
-              "28–36kg: 4 chews",
-              "37kg+: 5 chews"
-            ]
+            "image": "assets/courses/nvc-daily/feeding-calm-settle.jpg",
+            "alt": "Feeding chart. Up to 9kg: 1 chew; 10–18kg: 2 chews; 19–27kg: 3 chews; 28–36kg: 4 chews; 37kg+: 5 chews.",
+            "ratio": 2.24
           }
         ],
         "id": "m4"

@@ -10,6 +10,7 @@ tab and row, so it can be passed back to the content author.
 import datetime as dt
 import json
 import re
+import struct
 import sys
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
@@ -47,6 +48,51 @@ def text(v):
         # Excel reads "6:40" as 6 hours 40 minutes; treat it as m:ss.
         return f"{v.hour}:{v.minute:02d}" if not v.second else f"{v.hour * 60 + v.minute}:{v.second:02d}"
     return re.sub(r"\s+", " ", str(v)).strip()
+
+
+IMG_RE = re.compile(r"\.(png|jpe?g|webp|svg)$", re.I)
+
+
+def image_ratio(path):
+    """Width / height of a PNG, JPEG, WebP or SVG file (no extra libraries needed).
+    The site uses it to lay out slides: wide images such as charts go under the
+    text, others sit beside it. Returns None if the size can't be read."""
+    try:
+        data = path.read_bytes()
+        if data[:8] == b"\x89PNG\r\n\x1a\n":
+            w, h = struct.unpack(">II", data[16:24])
+        elif data[:2] == b"\xff\xd8":
+            i = 2
+            while i < len(data):
+                if data[i] != 0xFF:
+                    i += 1
+                    continue
+                marker = data[i + 1]
+                if marker in (0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF):
+                    h, w = struct.unpack(">HH", data[i + 5:i + 9])
+                    break
+                i += 2 + struct.unpack(">H", data[i + 2:i + 4])[0]
+            else:
+                return None
+        elif data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+            kind = data[12:16]
+            if kind == b"VP8X":
+                w = 1 + int.from_bytes(data[24:27], "little")
+                h = 1 + int.from_bytes(data[27:30], "little")
+            elif kind == b"VP8L":
+                b = int.from_bytes(data[21:25], "little")
+                w, h = (b & 0x3FFF) + 1, ((b >> 14) & 0x3FFF) + 1
+            else:
+                w, h = struct.unpack("<HH", data[26:30])
+                w, h = w & 0x3FFF, h & 0x3FFF
+        else:
+            m = re.search(rb'viewBox="\s*[-\d.]+[\s,]+[-\d.]+[\s,]+([\d.]+)[\s,]+([\d.]+)', data[:2000])
+            if not m:
+                return None
+            w, h = float(m.group(1)), float(m.group(2))
+        return round(w / h, 2) if h else None
+    except (OSError, struct.error, IndexError, ValueError):
+        return None
 
 
 def rows(ws, ncols):
@@ -139,6 +185,12 @@ def read_course(path, P):
         P.err(where, f"'Pass mark (%)' '{pm_raw}' must be a number between 1 and 100")
         pm = 0.8
     order = as_int(fields.get("Display order")) or 999
+    cover = fields.get("Cover image", "")
+    if cover:
+        if not IMG_RE.search(cover):
+            P.err(where, f"cover image '{cover}' must be a .png, .jpg, .webp or .svg file")
+        elif not (ASSETS / cid / cover).is_file():
+            P.err(where, f"cover image '{cover}' not found in assets/courses/{cid}/")
     if not fields.get("Approved by / date"):
         P.warn(where, "no sign-off recorded in 'Approved by / date'")
 
@@ -186,7 +238,7 @@ def read_course(path, P):
 
     # --- Slides
     decks = {}
-    for r, v in rows(wb["Slides"], 14):
+    for r, v in rows(wb["Slides"], 15):
         ref = f"{name} > Slides row {r}"
         n = claim(as_int(v[0]), "presentation", ref)
         if n is None:
@@ -211,10 +263,16 @@ def read_course(path, P):
             s["stat"] = {"value": v[11], "label": v[12]}
         if v[13]:
             s["image"] = f"assets/courses/{cid}/{v[13]}"
-            if not re.search(r"\.(png|jpe?g|webp)$", v[13], re.I):
-                P.err(ref, f"slide image '{v[13]}' must be a .png or .jpg file")
+            if v[14]:
+                s["alt"] = v[14]
+            if not IMG_RE.search(v[13]):
+                P.err(ref, f"slide image '{v[13]}' must be a .png, .jpg, .webp or .svg file")
             elif not (ASSETS / cid / v[13]).is_file():
                 P.err(ref, f"slide image '{v[13]}' not found in assets/courses/{cid}/")
+            else:
+                ratio = image_ratio(ASSETS / cid / v[13])
+                if ratio:
+                    s["ratio"] = ratio
         if not (v[4] or bullets or v[13]):
             P.warn(ref, "slide has a heading only")
         d["slides"].append(s)
@@ -282,6 +340,7 @@ def read_course(path, P):
         "id": cid, "brand": brand, "title": fields.get("Course title", ""), "level": level.title(),
         "minutes": minutes, "audience": fields.get("Audience", ""), "summary": fields.get("Summary", ""),
         "order": order,
+        **({"cover": f"assets/courses/{cid}/{cover}"} if cover else {}),
         "modules": [dict(modules[n][1], id=f"m{n}") for n in nums],
     }
 
