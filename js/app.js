@@ -375,12 +375,26 @@
 
     app.innerHTML = `<div class="wrap"><div class="course-layout">${courseSidebar(c, mid)}<div class="module-panel">${panel}</div></div></div>`;
 
+    preloadImages(c, m);
+
     if (m) {
       const host = document.getElementById("module-body");
       if (m.type === "video") renderVideo(host, c, m, idx);
       if (m.type === "presentation") renderDeck(host, c, m, idx);
       if (m.type === "quiz") renderQuiz(host, c, m, idx);
     }
+  }
+
+  // Fetch slide pictures ahead of time so slides don't wait on downloads:
+  // the open presentation's first, then the rest of the course when idle.
+  const preloaded = new Set();
+  function preloadImages(c, m) {
+    const load = (mods) => mods.forEach((x) => (x.slides || []).forEach((sl) => {
+      if (sl.image && !preloaded.has(sl.image)) { preloaded.add(sl.image); const im = new Image(); im.src = sl.image; }
+    }));
+    if (m) load([m]);
+    const later = () => load(c.modules);
+    if (window.requestIdleCallback) requestIdleCallback(later, { timeout: 2000 }); else setTimeout(later, 800);
   }
 
   function refreshCourseChrome(c, mid, idx) {
