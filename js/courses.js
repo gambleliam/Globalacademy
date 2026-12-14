@@ -716,17 +716,6 @@ window.ACADEMY.courses = [
             "explain": "L-Glutamine maintains intestinal barrier integrity."
           },
           {
-            "q": "How many Gut Balance chews a day for a 25kg dog?",
-            "options": [
-              "1",
-              "2",
-              "3",
-              "5"
-            ],
-            "answer": 2,
-            "explain": "21–30kg dogs have 3 chews a day."
-          },
-          {
             "q": "What is Firmapoo's approved use?",
             "options": [
               "To prevent all tummy upsets",
@@ -736,28 +725,6 @@ window.ACADEMY.courses = [
             ],
             "answer": 2,
             "explain": "Firmapoo is a complementary dietetic feed. Its approved use is For during periods of, and recovery from, acute diarrhoea."
-          },
-          {
-            "q": "How is Firmapoo fed?",
-            "options": [
-              "Once a week",
-              "Twice daily for 1 to 7 days",
-              "Once daily, long term",
-              "Only after meals for 30 days"
-            ],
-            "answer": 1,
-            "explain": "Firmapoo is given twice daily, by bodyweight, for 1 to 7 days."
-          },
-          {
-            "q": "How much Firmapoo should an 18kg dog have?",
-            "options": [
-              "3ml twice daily",
-              "6ml twice daily",
-              "9ml twice daily",
-              "12ml once daily"
-            ],
-            "answer": 1,
-            "explain": "11–20kg dogs have 6ml, twice daily."
           },
           {
             "q": "Firmapoo should not be given at the same time as which medicine?",
@@ -1042,28 +1009,6 @@ window.ACADEMY.courses = [
             "explain": "Comfort's EPA and DHA come from pure, sustainable marine microalgae."
           },
           {
-            "q": "How much Comfort should a 15kg dog have each day?",
-            "options": [
-              "0.5ml",
-              "1ml",
-              "2ml",
-              "4ml"
-            ],
-            "answer": 2,
-            "explain": "11–20kg dogs have 2ml a day."
-          },
-          {
-            "q": "How long does a 100ml bottle of Comfort last a 20kg dog?",
-            "options": [
-              "2 weeks",
-              "30 days",
-              "50 days",
-              "100 days"
-            ],
-            "answer": 2,
-            "explain": "A 100ml bottle lasts a 20kg dog 50 days."
-          },
-          {
             "q": "Which Age Well ingredient supports heart health and circulation?",
             "options": [
               "Hawthorn",
@@ -1341,17 +1286,6 @@ window.ACADEMY.courses = [
             "explain": "Postbiotics, Melofeed® and shiitake mushrooms support immune and gut health, and provide antioxidants."
           },
           {
-            "q": "How many Daily Multivit chews a day for a 35kg dog?",
-            "options": [
-              "2",
-              "3",
-              "4",
-              "5"
-            ],
-            "answer": 2,
-            "explain": "31–40kg dogs have 4 chews a day."
-          },
-          {
             "q": "Plaque that isn't removed can harden into what?",
             "options": [
               "Enamel",
@@ -1416,17 +1350,6 @@ window.ACADEMY.courses = [
             ],
             "answer": 1,
             "explain": "Calm & Settle is non-sedative. Dogs stay alert, playful and full of personality."
-          },
-          {
-            "q": "How many Calm & Settle chews a day for a 20kg dog?",
-            "options": [
-              "2",
-              "3",
-              "4",
-              "5"
-            ],
-            "answer": 1,
-            "explain": "Calm & Settle has its own weight bands: 19–27kg dogs have 3 chews a day."
           },
           {
             "q": "An owner describes ongoing behaviour problems with their dog. What should you suggest?",
