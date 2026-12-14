@@ -259,86 +259,423 @@ window.ACADEMY.courses = [
     ]
   },
   {
-    "id": "nvc-gut",
+    "id": "nvc-welcome",
     "brand": "nvc",
-    "title": "Happy Tummies: Gut Health for Dogs",
+    "title": "Welcome to Natural VetCare",
     "level": "Foundation",
-    "minutes": 20,
-    "audience": "Pet retail, groomers & dog owners",
-    "summary": "The canine gut in plain English — and how Gut Balance and Firmapoo help keep tums (and poos) on track.",
+    "minutes": 15,
+    "audience": "Retail teams, groomers & veterinary practice staff",
+    "summary": "Who we are, how our supplements are made, the range at a glance, and how to recommend it responsibly.",
     "modules": [
       {
-        "type": "video",
-        "title": "Meet the microbiome",
-        "duration": "5:20",
-        "url": "",
-        "summary": "Trillions of friendly bacteria live in your dog's gut. Find out what they do, what upsets them and why a balanced gut matters for the whole dog.",
-        "keyPoints": [
-          "The gut microbiome supports digestion and overall wellbeing.",
-          "Diet changes, stress and scavenging can upset the balance.",
-          "Poo quality is a great everyday indicator of gut health."
+        "type": "presentation",
+        "title": "Who we are",
+        "slides": [
+          {
+            "heading": "Shaping the future of proactive pet care",
+            "body": "Natural VetCare is a simple, everyday wellness range that helps owners care for their dogs proactively, not just when something goes wrong."
+          },
+          {
+            "heading": "Our three promises",
+            "bullets": [
+              "Waggier tails: helping dogs enjoy more of the days they already love",
+              "Dogs & vets all approve: developed with veterinary experts",
+              "All natural where it matters: purposeful ingredients, no unnecessary extras"
+            ]
+          },
+          {
+            "heading": "Made by experts",
+            "body": "Every product is created by our in-house team of veterinary surgeons and registered animal nutritionists, from first idea to finished formulation. Our veterinary team is led by Dr Andy Richardson MRCVS."
+          },
+          {
+            "heading": "Taste is never an afterthought",
+            "body": "Daily supplements only work if dogs actually enjoy them. Every product is designed to be highly palatable and easy to feed. If dogs don't love it, it doesn't make the cut."
+          },
+          {
+            "heading": "Quality you can trust",
+            "bullets": [
+              "Manufactured to ISO 9001 and Feed Regulation 183/2005",
+              "Members of the GMP+ Feed Certification scheme",
+              "Approved, regularly reviewed suppliers",
+              "Fully traceable ingredients, from source to bowl"
+            ]
+          },
+          {
+            "heading": "Part of something bigger",
+            "body": "Natural VetCare is part of AB Agri's Global Supplements division and shares its Target Zero sustainability strategy, covering operations, products, packaging, communities and education."
+          }
         ],
         "id": "m1"
       },
       {
         "type": "presentation",
-        "title": "The Happy Tummy Toolkit",
+        "title": "The range at a glance",
         "slides": [
           {
-            "heading": "Why gut health?",
-            "body": "A happy gut means a happy dog. It's where nutrients are absorbed and where much of the immune system lives.",
+            "heading": "Shop by need",
+            "body": "The range is organised around everyday needs, so it's easy to match a product to a dog and an owner's goals.",
             "stat": {
-              "value": "70%",
-              "label": "of the immune system is associated with the gut"
+              "value": "9",
+              "label": "products covering everyday needs"
             }
           },
           {
-            "heading": "Signs of an unsettled tummy",
+            "heading": "Products by need (1 of 2)",
             "bullets": [
-              "Loose or inconsistent stools",
-              "Wind and gurgling",
-              "Fussiness at mealtimes",
-              "Scooting"
+              "Gut health: Gut Balance (daily) and Firmapoo (short-term)",
+              "Joint health: Mobility and Comfort",
+              "Senior dogs: Age Well",
+              "Daily vitamins & minerals: Daily Multivit"
             ]
           },
           {
-            "heading": "Gut Balance",
-            "body": "A daily all-natural supplement to support a healthy, balanced gut — perfect for dogs with sensitive tummies."
-          },
-          {
-            "heading": "Firmapoo",
-            "body": "Designed to support firm, healthy stools and comfortable anal glands — popular with owners and groomers alike."
-          },
-          {
-            "heading": "Top tips for owners",
+            "heading": "Products by need (2 of 2)",
             "bullets": [
-              "Change food gradually over 7–10 days",
-              "Keep treats sensible",
-              "Watch for scavenging on walks",
-              "See the vet if signs persist"
+              "Dental health: Daily Dental",
+              "Skin & coat: Dog Skin",
+              "Calm & behaviour: Calm & Settle"
+            ]
+          },
+          {
+            "heading": "Formats that are easy to feed",
+            "bullets": [
+              "Chews (50 x 4.5g): Mobility, Age Well, Gut Balance, Daily Multivit, Calm & Settle",
+              "Granules (200g): Daily Dental",
+              "Oil by syringe (100ml): Comfort, Dog Skin",
+              "Paste by syringe (15ml, 30ml, 60ml): Firmapoo"
+            ]
+          },
+          {
+            "heading": "Every chew has its own shape",
+            "body": "Distinct shapes make the chews easy to tell apart at home, especially when a dog has more than one.",
+            "bullets": [
+              "Mobility: bone",
+              "Age Well: heart",
+              "Gut Balance: square",
+              "Daily Multivit: star",
+              "Calm & Settle: circle"
+            ]
+          },
+          {
+            "heading": "Always fed by bodyweight",
+            "body": "Every product is fed according to the dog's weight. Check the pack each time, and never exceed the recommended amount."
+          }
+        ],
+        "id": "m2"
+      },
+      {
+        "type": "presentation",
+        "title": "Recommending responsibly",
+        "slides": [
+          {
+            "heading": "Start with the dog",
+            "bullets": [
+              "Age, size and weight",
+              "Lifestyle: how active are they?",
+              "What would the owner like to support?",
+              "Current diet and any other supplements"
+            ]
+          },
+          {
+            "heading": "Stay on the right side of the line",
+            "body": "Our supplements support normal, everyday health. They don't diagnose, treat or cure.",
+            "bullets": [
+              "Use the wording on the pack and in this training",
+              "Never promise a result or how quickly it will happen",
+              "Don't quote study results or percentages to customers"
+            ]
+          },
+          {
+            "heading": "Firmapoo is different",
+            "body": "Firmapoo is a complementary dietetic feed with one approved use: For during periods of, and recovery from, acute diarrhoea. Use exactly this wording when you describe what it's for."
+          },
+          {
+            "heading": "When to suggest a vet",
+            "bullets": [
+              "Signs that are new, sudden or getting worse",
+              "A dog that seems unwell, in pain or off its food",
+              "Puppies, elderly dogs, or dogs on medication",
+              "Any time you're not sure"
+            ]
+          },
+          {
+            "heading": "Helping owners further",
+            "bullets": [
+              "Vet Advice articles at naturalvetcare.co.uk",
+              "Subscribe & Save for owners who buy regularly",
+              "Bundles that group products by need"
+            ]
+          }
+        ],
+        "id": "m3"
+      },
+      {
+        "type": "quiz",
+        "title": "Welcome to Natural VetCare quiz",
+        "passMark": 0.8,
+        "questions": [
+          {
+            "q": "Who develops Natural VetCare's formulations?",
+            "options": [
+              "A marketing agency",
+              "In-house veterinary surgeons and animal nutritionists",
+              "Customers' suggestions",
+              "An overseas contract manufacturer"
+            ],
+            "answer": 1,
+            "explain": "Every product is created by our in-house vets and registered animal nutritionists, from first idea to finished formulation."
+          },
+          {
+            "q": "Which of these is one of Natural VetCare's three brand promises?",
+            "options": [
+              "Cheapest on the market",
+              "Results guaranteed in 24 hours",
+              "Dogs & vets all approve",
+              "Human-grade ingredients only"
+            ],
+            "answer": 2,
+            "explain": "The three promises are waggier tails, dogs & vets all approve, and all natural where it matters."
+          },
+          {
+            "q": "Which quality standard does Natural VetCare manufacturing operate to?",
+            "options": [
+              "ISO 9001",
+              "ISO 27001",
+              "No formal standard",
+              "ISO 14001 only"
+            ],
+            "answer": 0,
+            "explain": "Manufacturing operates to ISO 9001 and Feed Regulation 183/2005, and we're members of the GMP+ Feed Certification scheme."
+          },
+          {
+            "q": "Which chew is bone-shaped?",
+            "options": [
+              "Calm & Settle",
+              "Daily Multivit",
+              "Mobility",
+              "Gut Balance"
+            ],
+            "answer": 2,
+            "explain": "Mobility is bone-shaped. Age Well is a heart, Gut Balance a square, Daily Multivit a star and Calm & Settle a circle."
+          },
+          {
+            "q": "Which products come as an oil by syringe?",
+            "options": [
+              "Comfort and Dog Skin",
+              "Daily Dental and Gut Balance",
+              "Firmapoo and Age Well",
+              "Mobility and Calm & Settle"
+            ],
+            "answer": 0,
+            "explain": "Comfort and Dog Skin are 100ml oils given by syringe. Firmapoo is a paste by syringe."
+          },
+          {
+            "q": "A customer asks how quickly a supplement will work. What should you do?",
+            "options": [
+              "Promise results within a week",
+              "Quote a study percentage",
+              "Avoid promising results, and explain it's for everyday support",
+              "Tell them to double the amount"
+            ],
+            "answer": 2,
+            "explain": "Never promise a result or timescale, and don't quote study results to customers."
+          },
+          {
+            "q": "A customer says their dog has been unwell and off its food for two days. What do you recommend?",
+            "options": [
+              "Daily Multivit",
+              "Firmapoo",
+              "Gut Balance",
+              "That they see their vet"
+            ],
+            "answer": 3,
+            "explain": "A dog that seems unwell or is off its food should see a vet. Supplements aren't a substitute for veterinary care."
+          }
+        ],
+        "id": "m4"
+      }
+    ]
+  },
+  {
+    "id": "nvc-gut-health",
+    "brand": "nvc",
+    "title": "Gut Health: Gut Balance & Firmapoo",
+    "level": "Foundation",
+    "minutes": 20,
+    "audience": "Retail teams, groomers & veterinary practice staff",
+    "summary": "How the dog's gut works, daily digestive support with Gut Balance, and how to recommend Firmapoo correctly.",
+    "modules": [
+      {
+        "type": "presentation",
+        "title": "Understanding the dog's gut",
+        "slides": [
+          {
+            "heading": "Meet the microbiome",
+            "body": "A dog's gut is home to a complex community of bacteria and other microorganisms, called the gut microbiome. It plays an important role in digestion and nutrient absorption."
+          },
+          {
+            "heading": "Prebiotics, probiotics and postbiotics",
+            "bullets": [
+              "Prebiotics: fibres, such as FOS and MOS, that feed beneficial gut bacteria",
+              "Probiotics: beneficial live bacteria",
+              "Postbiotics: beneficial compounds produced by bacteria"
+            ]
+          },
+          {
+            "heading": "Everyday things that can unsettle digestion",
+            "bullets": [
+              "Sudden changes of food",
+              "Stress, travel or changes in routine",
+              "Courses of antibiotics",
+              "Eating something they shouldn't"
+            ]
+          },
+          {
+            "heading": "Changing food gently",
+            "body": "For most healthy adult dogs, switch to a new food over 7–10 days, mixing in a little more each day. Dogs with sensitive stomachs may need two to three weeks."
+          },
+          {
+            "heading": "When to suggest a vet",
+            "bullets": [
+              "Blood in the stool, or vomiting",
+              "A dog that's lethargic, off its food or seems unwell",
+              "Puppies, elderly dogs or dogs with health conditions",
+              "Digestive upset that doesn't settle"
+            ]
+          }
+        ],
+        "id": "m1"
+      },
+      {
+        "type": "presentation",
+        "title": "Gut Balance",
+        "slides": [
+          {
+            "heading": "What is Gut Balance?",
+            "body": "A daily, vet-formulated chew packed with prebiotics, probiotics and postbiotics, supporting gut balance and healthy stool consistency for everyday wellbeing."
+          },
+          {
+            "heading": "Key benefits",
+            "bullets": [
+              "Supports regular digestion",
+              "Supports healthy stool consistency",
+              "Promotes gut-friendly bacteria"
+            ]
+          },
+          {
+            "heading": "Triple biotic action",
+            "bullets": [
+              "Postbiotics: support gut microbes",
+              "Prebiotic FOS: nourishes beneficial bacteria",
+              "Probiotics: beneficial bacteria",
+              "L-Glutamine: maintains the intestinal barrier",
+              "Chamomile, marshmallow root & ginger: natural botanicals for digestive comfort",
+              "B vitamins: support energy metabolism"
+            ]
+          },
+          {
+            "heading": "Who it suits",
+            "bullets": [
+              "Dogs of all breeds and life stages",
+              "Dogs with sensitive tummies",
+              "Times of change: new food, travel, routine changes, or during and after antibiotics",
+              "Owners wanting long-term daily gut support"
+            ]
+          },
+          {
+            "heading": "Feeding Gut Balance",
+            "body": "Square-shaped chews, given daily by bodyweight. 50 x 4.5g chews per pack.",
+            "bullets": [
+              "Up to 10kg: 1 chew a day",
+              "11–20kg: 2 chews a day",
+              "21–30kg: 3 chews a day",
+              "31–40kg: 4 chews a day",
+              "41kg+: 5 chews a day"
             ]
           }
         ],
         "id": "m2"
       },
       {
+        "type": "presentation",
+        "title": "Firmapoo",
+        "slides": [
+          {
+            "heading": "What is Firmapoo?",
+            "body": "A complementary dietetic feed for dogs, in an easy-to-use paste syringe. Available in 15ml, 30ml and 60ml sizes."
+          },
+          {
+            "heading": "Its approved use",
+            "body": "For during periods of, and recovery from, acute diarrhoea.",
+            "bullets": [
+              "Use exactly this wording when you describe what Firmapoo is for",
+              "Don't promise results, or how quickly it will work",
+              "It's recommended that a vet's opinion is sought before use"
+            ]
+          },
+          {
+            "heading": "What's inside",
+            "bullets": [
+              "Bentonite: a natural clay",
+              "Electrolytes: sodium and potassium chloride",
+              "Dextrose: a simple sugar",
+              "Probiotic: Enterococcus faecium",
+              "Prebiotics: MOS and FOS",
+              "Postbiotics"
+            ]
+          },
+          {
+            "heading": "How to feed Firmapoo",
+            "body": "Give twice daily, by bodyweight, for 1 to 7 days.",
+            "bullets": [
+              "Up to 10kg: 3ml",
+              "11–20kg: 6ml",
+              "21–30kg: 9ml",
+              "31–40kg: 12ml"
+            ],
+            "stat": {
+              "value": "1–7",
+              "label": "days of feeding"
+            }
+          },
+          {
+            "heading": "Important to know",
+            "bullets": [
+              "Seek a vet's opinion before use",
+              "Avoid giving at the same time as oral macrolide antibiotics",
+              "Replace the cap after use",
+              "Store in a cool, dry place"
+            ]
+          },
+          {
+            "heading": "Gut Balance or Firmapoo?",
+            "bullets": [
+              "Gut Balance: daily chew for long-term digestive support",
+              "Firmapoo: dietetic paste, fed for 1–7 days during periods of, and recovery from, acute diarrhoea",
+              "Stock all three Firmapoo sizes: owners usually need it straight away"
+            ]
+          }
+        ],
+        "id": "m3"
+      },
+      {
         "type": "quiz",
-        "title": "Happy tummy quiz",
+        "title": "Gut health quiz",
         "passMark": 0.8,
         "questions": [
           {
             "q": "What is the gut microbiome?",
             "options": [
               "A type of dog food",
-              "The community of microbes living in the gut",
+              "The community of bacteria and other microorganisms in the gut",
               "A digestive enzyme",
-              "A part of the stomach"
+              "Part of the stomach wall"
             ],
             "answer": 1,
-            "explain": "It's the community of bacteria and other microbes that live in the gut."
+            "explain": "The gut microbiome is the community of bacteria and other microorganisms that live in the gut."
           },
           {
-            "q": "Over how long should you change a dog's food?",
+            "q": "Over roughly how long should most healthy adult dogs be switched to a new food?",
             "options": [
               "Overnight",
               "2 days",
@@ -346,151 +683,723 @@ window.ACADEMY.courses = [
               "6 weeks"
             ],
             "answer": 2,
-            "explain": "A gradual transition over 7–10 days helps avoid tummy upsets."
+            "explain": "A gradual switch over 7–10 days gives the digestive system time to adapt. Sensitive dogs may need longer."
           },
           {
-            "q": "Which NVC product supports firm stools and anal gland comfort?",
+            "q": "Which Gut Balance ingredient maintains the intestinal barrier?",
             "options": [
-              "Calm & Settle",
-              "Firmapoo",
-              "Daily Dental",
-              "Mobility"
+              "Ginger",
+              "L-Glutamine",
+              "Dextrose",
+              "Bentonite"
             ],
             "answer": 1,
-            "explain": "Firmapoo is the go-to for firm stools and comfortable anal glands."
+            "explain": "L-Glutamine maintains intestinal barrier integrity."
           },
           {
-            "q": "Which could be a sign of an unsettled tummy?",
+            "q": "How many Gut Balance chews a day for a 25kg dog?",
             "options": [
-              "Shiny coat",
-              "Scooting",
-              "Bright eyes",
-              "Good appetite"
-            ],
-            "answer": 1,
-            "explain": "Scooting can point to anal gland discomfort, often linked to stool quality."
-          },
-          {
-            "q": "A dog has had diarrhoea for several days. What do you suggest?",
-            "options": [
-              "Wait and see",
-              "Add more treats",
-              "See the vet",
-              "Change food immediately"
+              "1",
+              "2",
+              "3",
+              "5"
             ],
             "answer": 2,
-            "explain": "Persistent signs always warrant a trip to the vet."
+            "explain": "21–30kg dogs have 3 chews a day."
+          },
+          {
+            "q": "What is Firmapoo's approved use?",
+            "options": [
+              "To prevent all tummy upsets",
+              "Daily long-term gut support for every dog",
+              "For during periods of, and recovery from, acute diarrhoea",
+              "To cure stomach infections"
+            ],
+            "answer": 2,
+            "explain": "Firmapoo is a complementary dietetic feed. Its approved use is For during periods of, and recovery from, acute diarrhoea."
+          },
+          {
+            "q": "How is Firmapoo fed?",
+            "options": [
+              "Once a week",
+              "Twice daily for 1 to 7 days",
+              "Once daily, long term",
+              "Only after meals for 30 days"
+            ],
+            "answer": 1,
+            "explain": "Firmapoo is given twice daily, by bodyweight, for 1 to 7 days."
+          },
+          {
+            "q": "How much Firmapoo should an 18kg dog have?",
+            "options": [
+              "3ml twice daily",
+              "6ml twice daily",
+              "9ml twice daily",
+              "12ml once daily"
+            ],
+            "answer": 1,
+            "explain": "11–20kg dogs have 6ml, twice daily."
+          },
+          {
+            "q": "Firmapoo should not be given at the same time as which medicine?",
+            "options": [
+              "Oral macrolide antibiotics",
+              "Flea treatment",
+              "Wormers",
+              "Vaccinations"
+            ],
+            "answer": 0,
+            "explain": "The simultaneous oral use with macrolides should be avoided."
+          },
+          {
+            "q": "A customer's dog has diarrhoea with blood in it and has been vomiting. What should you advise?",
+            "options": [
+              "Firmapoo for 7 days",
+              "Gut Balance",
+              "Wait and see",
+              "Take the dog to a vet"
+            ],
+            "answer": 3,
+            "explain": "Blood in the stool or vomiting needs a vet. It's also recommended that a vet's opinion is sought before using Firmapoo."
           }
         ],
-        "id": "m3"
+        "id": "m4"
       }
     ]
   },
   {
-    "id": "nvc-golden",
+    "id": "nvc-joints",
     "brand": "nvc",
-    "title": "The Golden Years: Caring for Older Dogs",
-    "level": "Foundation",
-    "minutes": 20,
-    "audience": "Pet retail, groomers & dog owners",
-    "summary": "Help older dogs stay comfortable and active with Mobility, Comfort and Age Well.",
+    "title": "Joints & Senior Dogs: Mobility, Comfort & Age Well",
+    "level": "Intermediate",
+    "minutes": 25,
+    "audience": "Retail teams, groomers & veterinary practice staff",
+    "summary": "Supporting joints at every age, and choosing between Mobility, Comfort and Age Well.",
     "modules": [
       {
-        "type": "video",
-        "title": "What changes as dogs age?",
-        "duration": "4:50",
-        "url": "",
-        "summary": "From stiff mornings to a greying muzzle: the common changes older dogs go through, and what owners can do to help them age well.",
-        "keyPoints": [
-          "Many dogs are considered senior from around 7 years.",
-          "Stiffness, slowing down and weight change are common.",
-          "Gentle exercise, weight control and support help a lot."
+        "type": "presentation",
+        "title": "Supporting joints at every age",
+        "slides": [
+          {
+            "heading": "Movement is happiness",
+            "body": "Walks, play and zoomies are a big part of a dog's life. Supporting joints proactively helps dogs stay active and enjoy the things they love."
+          },
+          {
+            "heading": "Dogs that may benefit from joint support",
+            "bullets": [
+              "Active dogs and canine athletes",
+              "Large and giant breeds",
+              "Older dogs",
+              "Owners who want to support joints proactively"
+            ]
+          },
+          {
+            "heading": "Changes owners may mention",
+            "body": "Owners may notice their dog taking longer to get up, hesitating before jumping, or choosing shorter walks. Any change in movement should be checked by a vet first."
+          },
+          {
+            "heading": "Joint care is more than a supplement",
+            "bullets": [
+              "Keep dogs at a healthy weight",
+              "Regular, appropriate exercise",
+              "Routine veterinary check-ups",
+              "Daily nutritional support"
+            ]
+          },
+          {
+            "heading": "Three products, three roles",
+            "bullets": [
+              "Mobility: comprehensive joint support chew",
+              "Comfort: high-strength omega-3 oil",
+              "Age Well: all-round support for senior dogs"
+            ]
+          }
         ],
         "id": "m1"
       },
       {
         "type": "presentation",
-        "title": "Mobility, Comfort & Age Well",
+        "title": "Mobility",
         "slides": [
           {
-            "heading": "Be more dog — at any age",
-            "body": "Older dogs still love life. With the right care they can keep enjoying walks, play and cuddles.",
-            "stat": {
-              "value": "7+",
-              "label": "years — when many dogs are considered senior"
-            }
+            "heading": "What is Mobility?",
+            "body": "Our most comprehensive joint chew, supporting joint flexibility, strength and long-term mobility, so every step, jump and play is full of life."
           },
           {
-            "heading": "Spot the signs",
+            "heading": "Key benefits",
             "bullets": [
-              "Slow to get up after rest",
-              "Reluctance on stairs or jumping",
-              "Shorter walks",
-              "Changes in mood or sleep"
+              "Supports smooth, natural movement",
+              "Promotes mobility in active joints",
+              "Maintains cartilage and connective tissue"
             ]
           },
           {
-            "heading": "Mobility & Comfort",
-            "body": "Natural supplements to support healthy joints and everyday comfort, so older dogs can keep moving."
+            "heading": "Joint and cartilage support",
+            "bullets": [
+              "Glucosamine",
+              "Chondroitin",
+              "MSM",
+              "Native Type II collagen",
+              "Hydrolysed collagen",
+              "Hyaluronic acid and omega-3s: support joint lubrication"
+            ]
           },
           {
-            "heading": "Age Well",
-            "body": "All-round daily support for senior dogs, helping them stay bright and engaged in their golden years."
+            "heading": "The whole structure",
+            "bullets": [
+              "Manganese, vitamin C and rosehip: cartilage, bones and muscles",
+              "EpiCor® postbiotic: digestive and immune health"
+            ]
+          },
+          {
+            "heading": "Feeding Mobility",
+            "body": "Bone-shaped chews, given daily by bodyweight. Suitable for dogs of every size and life stage, and can be fed alongside other supplements. 50 x 4.5g chews per pack.",
+            "bullets": [
+              "Up to 10kg: 1 chew a day",
+              "11–20kg: 2 chews a day",
+              "21–30kg: 3 chews a day",
+              "31–40kg: 4 chews a day",
+              "41kg+: 5 chews a day"
+            ]
           }
         ],
         "id": "m2"
       },
       {
-        "type": "quiz",
-        "title": "Golden years quiz",
-        "passMark": 0.8,
-        "questions": [
+        "type": "presentation",
+        "title": "Comfort",
+        "slides": [
           {
-            "q": "From roughly what age are many dogs considered senior?",
-            "options": [
-              "1 year",
-              "3 years",
-              "7 years",
-              "15 years"
-            ],
-            "answer": 2,
-            "explain": "Around 7 years, though large breeds can age sooner."
+            "heading": "What is Comfort?",
+            "body": "Our strongest omega-3 formulation: high-strength EPA and DHA from sustainable marine microalgae, supporting healthy joints, ease of movement and comfort.",
+            "stat": {
+              "value": "60%+",
+              "label": "EPA and DHA, more than double standard fish oils"
+            }
           },
           {
-            "q": "Which is a common sign of joint stiffness?",
-            "options": [
-              "Slow to get up after rest",
-              "Increased appetite",
-              "Wet nose",
-              "Loud barking"
-            ],
-            "answer": 0,
-            "explain": "Stiffness after rest is one of the most common early signs."
+            "heading": "Not all omega-3s are the same",
+            "bullets": [
+              "EPA and DHA: the omega-3s most closely linked with joint health",
+              "ALA, found in most plants: dogs convert very little into EPA and DHA",
+              "Always check which omega-3s a product contains"
+            ]
           },
           {
-            "q": "Which NVC products focus on joints and comfort?",
-            "options": [
-              "Firmapoo & Daily Dental",
-              "Mobility & Comfort",
-              "Calm & Settle",
-              "Dog Skin"
-            ],
-            "answer": 1,
-            "explain": "Mobility and Comfort support healthy joints and everyday comfort."
+            "heading": "Key benefits",
+            "bullets": [
+              "Supports ease of movement",
+              "Maintains comfort",
+              "Supports healthy joints",
+              "EPA and DHA help maintain normal joint function",
+              "Also supports heart, brain and kidney health"
+            ]
           },
           {
-            "q": "What helps older dogs most alongside supplements?",
-            "options": [
-              "Long runs",
-              "Weight control & gentle exercise",
-              "Extra treats",
-              "Less time outdoors"
-            ],
-            "answer": 1,
-            "explain": "Keeping weight healthy and exercise gentle and regular makes a big difference."
+            "heading": "Who it suits",
+            "bullets": [
+              "Active dogs and large breeds",
+              "Dogs starting to slow down",
+              "Dogs of all sizes and ages",
+              "Owners wanting omega-3 support for the whole body"
+            ]
+          },
+          {
+            "heading": "Feeding Comfort",
+            "body": "A 100ml oil, added to food daily by bodyweight using the syringe. A 100ml bottle lasts a 20kg dog 50 days.",
+            "bullets": [
+              "Up to 5kg: 0.5ml",
+              "6–10kg: 1ml",
+              "11–20kg: 2ml",
+              "21–30kg: 3ml",
+              "31–40kg: 4ml",
+              "41kg+: 5ml"
+            ]
           }
         ],
         "id": "m3"
+      },
+      {
+        "type": "presentation",
+        "title": "Age Well",
+        "slides": [
+          {
+            "heading": "What is Age Well?",
+            "body": "Holistic daily support for healthy ageing, energy and vitality, helping older dogs stay active, playful and happy."
+          },
+          {
+            "heading": "Key benefits",
+            "bullets": [
+              "Supports healthy ageing",
+              "Helps maintain energy levels",
+              "Promotes vitality and wellbeing"
+            ]
+          },
+          {
+            "heading": "What's inside",
+            "bullets": [
+              "Glucosamine, chondroitin and MSM: joints, cartilage and connective tissue",
+              "L-carnitine and omega-3s: energy metabolism and brain function",
+              "Hawthorn: heart health and circulation",
+              "Melofeed® and Immortality Herb: antioxidant support"
+            ]
+          },
+          {
+            "heading": "Who it suits",
+            "bullets": [
+              "Senior dogs",
+              "Adult dogs with active lifestyles",
+              "Owners who want to get ahead of the ageing game"
+            ]
+          },
+          {
+            "heading": "Feeding Age Well",
+            "body": "Heart-shaped chews, given daily by bodyweight. 50 x 4.5g chews per pack.",
+            "bullets": [
+              "Up to 10kg: 1 chew a day",
+              "11–20kg: 2 chews a day",
+              "21–30kg: 3 chews a day",
+              "31–40kg: 4 chews a day",
+              "41kg+: 5 chews a day"
+            ]
+          },
+          {
+            "heading": "Which one?",
+            "bullets": [
+              "Focus on joints, any age: Mobility",
+              "Omega-3 support for joints and the whole body: Comfort",
+              "Older dog, all-round support: Age Well"
+            ]
+          }
+        ],
+        "id": "m4"
+      },
+      {
+        "type": "quiz",
+        "title": "Joints & senior dogs quiz",
+        "passMark": 0.8,
+        "questions": [
+          {
+            "q": "Which product is the most comprehensive joint chew in the range?",
+            "options": [
+              "Age Well",
+              "Mobility",
+              "Daily Multivit",
+              "Gut Balance"
+            ],
+            "answer": 1,
+            "explain": "Mobility combines glucosamine, chondroitin, MSM, native Type II and hydrolysed collagen, hyaluronic acid and omega-3s."
+          },
+          {
+            "q": "Which two omega-3s are most closely linked with joint health?",
+            "options": [
+              "ALA and GLA",
+              "EPA and DHA",
+              "Omega-6 and omega-9",
+              "MOS and FOS"
+            ],
+            "answer": 1,
+            "explain": "EPA and DHA are the omega-3s most closely linked with joint health. Dogs convert very little plant ALA into them."
+          },
+          {
+            "q": "Where does the omega-3 in Comfort come from?",
+            "options": [
+              "Farmed salmon",
+              "Sustainable marine microalgae",
+              "Flaxseed",
+              "Cod liver"
+            ],
+            "answer": 1,
+            "explain": "Comfort's EPA and DHA come from pure, sustainable marine microalgae."
+          },
+          {
+            "q": "How much Comfort should a 15kg dog have each day?",
+            "options": [
+              "0.5ml",
+              "1ml",
+              "2ml",
+              "4ml"
+            ],
+            "answer": 2,
+            "explain": "11–20kg dogs have 2ml a day."
+          },
+          {
+            "q": "How long does a 100ml bottle of Comfort last a 20kg dog?",
+            "options": [
+              "2 weeks",
+              "30 days",
+              "50 days",
+              "100 days"
+            ],
+            "answer": 2,
+            "explain": "A 100ml bottle lasts a 20kg dog 50 days."
+          },
+          {
+            "q": "Which Age Well ingredient supports heart health and circulation?",
+            "options": [
+              "Hawthorn",
+              "Rosehip",
+              "Chamomile",
+              "Ginger"
+            ],
+            "answer": 0,
+            "explain": "Hawthorn supports cardiovascular health and circulation."
+          },
+          {
+            "q": "What shape are Age Well chews?",
+            "options": [
+              "Bone",
+              "Star",
+              "Heart",
+              "Square"
+            ],
+            "answer": 2,
+            "explain": "Age Well chews are heart-shaped. Mobility is the bone."
+          },
+          {
+            "q": "Alongside supplements, what else helps support a dog's joints?",
+            "options": [
+              "Keeping them at a healthy weight",
+              "Avoiding all exercise",
+              "Extra treats",
+              "Only feeding once a day"
+            ],
+            "answer": 0,
+            "explain": "A healthy weight, regular appropriate exercise and routine vet checks all support joint health."
+          },
+          {
+            "q": "An owner says their dog has suddenly started limping. What should you advise?",
+            "options": [
+              "Mobility",
+              "Comfort",
+              "Age Well",
+              "See a vet first"
+            ],
+            "answer": 3,
+            "explain": "Any sudden or new change in movement should be checked by a vet before considering supplements."
+          }
+        ],
+        "id": "m5"
+      }
+    ]
+  },
+  {
+    "id": "nvc-daily",
+    "brand": "nvc",
+    "title": "Daily Wellbeing: Multivit, Dental, Skin & Calm",
+    "level": "Foundation",
+    "minutes": 30,
+    "audience": "Retail teams, groomers & veterinary practice staff",
+    "summary": "Everyday support for vitality, teeth, skin and coat, and calm behaviour with Daily Multivit, Daily Dental, Dog Skin and Calm & Settle.",
+    "modules": [
+      {
+        "type": "presentation",
+        "title": "Daily Multivit",
+        "slides": [
+          {
+            "heading": "What is Daily Multivit?",
+            "body": "A comprehensive, vet-formulated multivitamin chew that supports the immune system, bones, muscles, coat and daily energy."
+          },
+          {
+            "heading": "Comprehensive vitamins and minerals",
+            "bullets": [
+              "Vitamins A, B, C, D and E",
+              "Zinc, manganese and magnesium",
+              "B vitamins B1, B2, B3, B5, B6, B7, B9 and B12",
+              "Biotin and omega-3s: heart, brain and coat"
+            ]
+          },
+          {
+            "heading": "Immune and gut support",
+            "bullets": [
+              "Postbiotics, Melofeed® and shiitake mushrooms: immune and gut health, and antioxidants",
+              "Prebiotics and probiotics: healthy gut flora"
+            ]
+          },
+          {
+            "heading": "Who it suits",
+            "bullets": [
+              "Any dog, for everyday health and wellbeing",
+              "Diets needing a boost, due to age, lifestyle or fussy eating",
+              "Owners wanting long-term support for bones, muscles and brain"
+            ]
+          },
+          {
+            "heading": "Feeding Daily Multivit",
+            "body": "Star-shaped chews, given daily by bodyweight. 50 x 4.5g chews per pack.",
+            "bullets": [
+              "Up to 10kg: 1 chew a day",
+              "11–20kg: 2 chews a day",
+              "21–30kg: 3 chews a day",
+              "31–40kg: 4 chews a day",
+              "41kg+: 5 chews a day"
+            ]
+          }
+        ],
+        "id": "m1"
+      },
+      {
+        "type": "presentation",
+        "title": "Daily Dental",
+        "slides": [
+          {
+            "heading": "Why daily dental care?",
+            "body": "Plaque is a sticky film that forms on teeth every day. If it isn't removed, it can harden into tartar, which can't be brushed away at home."
+          },
+          {
+            "heading": "A good dental routine",
+            "bullets": [
+              "Tooth brushing, if the dog will allow it",
+              "Suitable dental products",
+              "Regular veterinary checks",
+              "Daily Dental as nutritional support"
+            ]
+          },
+          {
+            "heading": "What is Daily Dental?",
+            "body": "Vet-approved granules combining postbiotics, microalgae and natural seaweed to support everyday oral health.",
+            "bullets": [
+              "Helps target plaque and tartar",
+              "Supports healthy gums and teeth",
+              "Promotes fresh breath naturally"
+            ]
+          },
+          {
+            "heading": "Key ingredients",
+            "bullets": [
+              "Ascophyllum nodosum: a natural brown seaweed",
+              "Postbiotics, including EpiCor®: support a balanced oral microbiome",
+              "Chlorella and spirulina: microalgae providing antioxidants"
+            ]
+          },
+          {
+            "heading": "Feeding Daily Dental",
+            "body": "A 200g pack of granules, given daily by bodyweight. One level 1ml scoop holds 0.76g.",
+            "bullets": [
+              "Up to 10kg: 1 scoop",
+              "11–20kg: 2 scoops",
+              "21–30kg: 3 scoops",
+              "31–40kg: 4 scoops",
+              "41kg+: 5 scoops"
+            ]
+          }
+        ],
+        "id": "m2"
+      },
+      {
+        "type": "presentation",
+        "title": "Dog Skin",
+        "slides": [
+          {
+            "heading": "What is Dog Skin?",
+            "body": "A plant-based omega oil that supports healthy skin and a full, shiny coat, working from the inside out."
+          },
+          {
+            "heading": "Key benefits",
+            "bullets": [
+              "Supports the skin barrier and hydration",
+              "Supports skin elasticity",
+              "Promotes a healthy, full, shiny coat",
+              "DHA supports brain and eye health",
+              "Vitamin E: antioxidant support"
+            ]
+          },
+          {
+            "heading": "A specific ratio of omegas for skin",
+            "bullets": [
+              "Omega-3, -6 and -9, including GLA, DHA and EPA",
+              "GLA helps maintain skin hydration, barrier and elasticity",
+              "From Ahiflower® and algal oil",
+              "Vegan, traceable and no fishy additives"
+            ]
+          },
+          {
+            "heading": "Who it suits",
+            "bullets": [
+              "Dogs whose coat looks dull, thin or lacks fullness",
+              "Show dogs needing condition and shine",
+              "Seasonal or diet changes",
+              "Owners wanting daily skin and coat care"
+            ]
+          },
+          {
+            "heading": "Feeding Dog Skin",
+            "body": "A 100ml oil, added to food daily by bodyweight using the syringe. A 100ml bottle lasts a 20kg dog 50 days.",
+            "bullets": [
+              "Up to 10kg: 1ml",
+              "11–20kg: 2ml",
+              "21–30kg: 3ml",
+              "31–40kg: 4ml",
+              "41kg+: 5ml"
+            ]
+          }
+        ],
+        "id": "m3"
+      },
+      {
+        "type": "presentation",
+        "title": "Calm & Settle",
+        "slides": [
+          {
+            "heading": "What is Calm & Settle?",
+            "body": "A natural, vet-formulated chew that helps encourage relaxed behaviour and supports a positive mood. It's non-sedative, so dogs stay alert, playful and themselves."
+          },
+          {
+            "heading": "Moments dogs can find challenging",
+            "bullets": [
+              "Travel",
+              "Loud noises, such as thunderstorms",
+              "Vet visits",
+              "Time alone",
+              "Meeting new people or dogs",
+              "Changes in routine"
+            ]
+          },
+          {
+            "heading": "What's inside",
+            "bullets": [
+              "Lactium® (milk protein hydrolysate) and L-tryptophan",
+              "Ashwagandha",
+              "Magnesium and B vitamins: nervous system balance",
+              "Omega-3s: mental function and wellbeing",
+              "Postbiotics, prebiotic FOS and L-glutamine: gut-brain support"
+            ]
+          },
+          {
+            "heading": "Daily or occasional",
+            "body": "Calm & Settle can be given daily, or for specific occasions such as travel or vet visits. For ongoing behaviour concerns, owners should speak to their vet or a qualified behaviourist."
+          },
+          {
+            "heading": "Feeding Calm & Settle",
+            "body": "Circle-shaped chews, given daily by bodyweight. Note the weight bands are different from the other chews. 50 x 4.5g chews per pack.",
+            "bullets": [
+              "Up to 9kg: 1 chew",
+              "10–18kg: 2 chews",
+              "19–27kg: 3 chews",
+              "28–36kg: 4 chews",
+              "37kg+: 5 chews"
+            ]
+          }
+        ],
+        "id": "m4"
+      },
+      {
+        "type": "quiz",
+        "title": "Daily wellbeing quiz",
+        "passMark": 0.8,
+        "questions": [
+          {
+            "q": "Which Daily Multivit ingredients support immune and gut health?",
+            "options": [
+              "Postbiotics, Melofeed® and shiitake mushrooms",
+              "Bentonite and dextrose",
+              "Hawthorn and rosehip",
+              "Glucosamine and MSM"
+            ],
+            "answer": 0,
+            "explain": "Postbiotics, Melofeed® and shiitake mushrooms support immune and gut health, and provide antioxidants."
+          },
+          {
+            "q": "How many Daily Multivit chews a day for a 35kg dog?",
+            "options": [
+              "2",
+              "3",
+              "4",
+              "5"
+            ],
+            "answer": 2,
+            "explain": "31–40kg dogs have 4 chews a day."
+          },
+          {
+            "q": "Plaque that isn't removed can harden into what?",
+            "options": [
+              "Enamel",
+              "Tartar",
+              "Saliva",
+              "Gum tissue"
+            ],
+            "answer": 1,
+            "explain": "Plaque can harden into tartar (dental calculus), which can't be brushed away at home."
+          },
+          {
+            "q": "Which seaweed is a key ingredient in Daily Dental?",
+            "options": [
+              "Kelp",
+              "Spirulina",
+              "Ascophyllum nodosum",
+              "Nori"
+            ],
+            "answer": 2,
+            "explain": "Ascophyllum nodosum is the natural brown seaweed in Daily Dental."
+          },
+          {
+            "q": "How does Daily Dental fit into a dental routine?",
+            "options": [
+              "It replaces vet checks",
+              "It complements brushing and regular vet checks",
+              "It replaces brushing completely",
+              "It's only for puppies"
+            ],
+            "answer": 1,
+            "explain": "Daily Dental is nutritional support alongside brushing, where possible, and regular veterinary checks."
+          },
+          {
+            "q": "What are the omega sources in Dog Skin?",
+            "options": [
+              "Fish oil",
+              "Ahiflower® and algal oil",
+              "Flaxseed and sunflower",
+              "Cod liver oil"
+            ],
+            "answer": 1,
+            "explain": "Dog Skin uses Ahiflower® and algal oil: plant-based, vegan and traceable."
+          },
+          {
+            "q": "What does GLA in Dog Skin help maintain?",
+            "options": [
+              "Bone density",
+              "Skin hydration, barrier and elasticity",
+              "Stool consistency",
+              "Energy metabolism"
+            ],
+            "answer": 1,
+            "explain": "GLA helps maintain skin hydration, a healthy barrier and elasticity."
+          },
+          {
+            "q": "Which statement about Calm & Settle is correct?",
+            "options": [
+              "It sedates the dog",
+              "It's non-sedative, so dogs stay alert and playful",
+              "It must be given by a vet",
+              "It's only for puppies"
+            ],
+            "answer": 1,
+            "explain": "Calm & Settle is non-sedative. Dogs stay alert, playful and full of personality."
+          },
+          {
+            "q": "How many Calm & Settle chews a day for a 20kg dog?",
+            "options": [
+              "2",
+              "3",
+              "4",
+              "5"
+            ],
+            "answer": 1,
+            "explain": "Calm & Settle has its own weight bands: 19–27kg dogs have 3 chews a day."
+          },
+          {
+            "q": "An owner describes ongoing behaviour problems with their dog. What should you suggest?",
+            "options": [
+              "Double the Calm & Settle amount",
+              "Speak to their vet or a qualified behaviourist",
+              "Daily Multivit instead",
+              "Nothing can help"
+            ],
+            "answer": 1,
+            "explain": "Calm & Settle can be part of the picture, but ongoing behaviour concerns need a vet or qualified behaviourist."
+          }
+        ],
+        "id": "m5"
       }
     ]
   },
