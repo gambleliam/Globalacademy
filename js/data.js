@@ -10,14 +10,27 @@ window.ACADEMY = {
   settings: {
     /*
      * Prize draw promoted on the certificate request page. Set enabled to
-     * false to hide it. termsUrl should point to the published terms and
+     * false to hide it everywhere, or remove a brand's entry to hide it for
+     * that brand. termsUrl should point to the published terms and
      * conditions; while it is empty the page says terms are available on request.
      */
     prizeDraw: {
       enabled: true,
-      title: "Win £100 and some NVC goodies",
-      text: "Request your certificate for a chance to win £100 and some NVC goodies in our quarterly prize draw. Every certificate you request is a new entry.",
       termsUrl: "",
+      brands: {
+        naf: {
+          title: "Win £100 and some NAF goodies",
+          text: "Request your certificate for a chance to win £100 and some NAF goodies in our quarterly prize draw. Every certificate you request is a new entry.",
+        },
+        nvc: {
+          title: "Win £100 and some NVC goodies",
+          text: "Request your certificate for a chance to win £100 and some NVC goodies in our quarterly prize draw. Every certificate you request is a new entry.",
+        },
+        nutrilabs: {
+          title: "Win £100 and some NutriLabs goodies",
+          text: "Request your certificate for a chance to win £100 and some NutriLabs goodies in our quarterly prize draw. Every certificate you request is a new entry.",
+        },
+      },
     },
     /*
      * Pre-filled Microsoft Forms link for certificate requests.

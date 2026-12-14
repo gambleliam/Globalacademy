@@ -712,7 +712,7 @@
             <li><b>Add your name and email</b>, then submit.</li>
             <li><b>Check your inbox.</b> Your certificate (PDF) arrives within a few minutes.</li>
           </ol>
-          ${prizeDrawHtml()}
+          ${prizeDrawHtml(c.brand)}
           <button class="btn" id="req">${I.award} Request my certificate</button>
           <div id="req-msg">${certRequestedAt(c) ? `<div class="notice">${I.check} You opened the request form on ${new Date(certRequestedAt(c)).toLocaleDateString("en-GB", { day: "numeric", month: "long" })}. Not received it? Check your junk folder, or request it again.</div>` : ""}</div>
           <p class="privacy-line">Your name and email are sent to Global Supplements through Microsoft Forms and used to issue your certificate. They are not stored on this website. See our <a href="#/privacy">privacy notice</a>.</p>
@@ -750,15 +750,16 @@
     };
   }
 
-  function prizeDrawHtml() {
+  function prizeDrawHtml(brand) {
     const d = (window.ACADEMY.settings || {}).prizeDraw;
-    if (!d || !d.enabled) return "";
+    const w = d && d.enabled && d.brands && d.brands[brand];
+    if (!w) return "";
     const terms = d.termsUrl
       ? `<a href="${esc(d.termsUrl)}" target="_blank" rel="noopener">Terms and conditions apply</a>.`
       : "Terms and conditions apply, available on request.";
     return `<div class="prize-draw">
       <span class="prize-icon">${I.gift}</span>
-      <div><b>${esc(d.title)}</b><p>${esc(d.text)}</p><small>${terms} UK residents aged 18+.</small></div>
+      <div><b>${esc(w.title)}</b><p>${esc(w.text)}</p><small>${terms} UK residents aged 18+.</small></div>
     </div>`;
   }
 
