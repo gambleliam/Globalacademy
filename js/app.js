@@ -64,6 +64,7 @@
     pause: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>',
     award: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg>',
     book: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg>',
+    gift: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>',
     bulb: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>',
   };
 
@@ -711,6 +712,7 @@
             <li><b>Add your name and email</b>, then submit.</li>
             <li><b>Check your inbox.</b> Your certificate (PDF) arrives within a few minutes.</li>
           </ol>
+          ${prizeDrawHtml()}
           <button class="btn" id="req">${I.award} Request my certificate</button>
           <div id="req-msg">${certRequestedAt(c) ? `<div class="notice">${I.check} You opened the request form on ${new Date(certRequestedAt(c)).toLocaleDateString("en-GB", { day: "numeric", month: "long" })}. Not received it? Check your junk folder, or request it again.</div>` : ""}</div>
           <p class="privacy-line">Your name and email are sent to Global Supplements through Microsoft Forms and used to issue your certificate. They are not stored on this website. See our <a href="#/privacy">privacy notice</a>.</p>
@@ -748,6 +750,18 @@
     };
   }
 
+  function prizeDrawHtml() {
+    const d = (window.ACADEMY.settings || {}).prizeDraw;
+    if (!d || !d.enabled) return "";
+    const terms = d.termsUrl
+      ? `<a href="${esc(d.termsUrl)}" target="_blank" rel="noopener">Terms and conditions apply</a>.`
+      : "Terms and conditions apply, available on request.";
+    return `<div class="prize-draw">
+      <span class="prize-icon">${I.gift}</span>
+      <div><b>${esc(d.title)}</b><p>${esc(d.text)}</p><small>${terms} UK residents aged 18+.</small></div>
+    </div>`;
+  }
+
   /* ---------- Privacy ---------- */
   function viewPrivacy() {
     setBrand("gs");
@@ -771,6 +785,7 @@
         <li>optionally, your organisation</li>
       </ul>
       <p>We use this information to create and email your certificate, and to keep a record of certificates issued. The form is run by Global Supplements in its own Microsoft 365 account. We keep certificate records for <b>[retention period — to be confirmed]</b>.</p>
+      <p>Each certificate request is also entered into our quarterly prize draw. If you win, we will use your email address to contact you about your prize.</p>
       <p>If the form offers to send you news or marketing, that is a separate, optional choice. You don't need to agree to it to get your certificate.</p>
 
       <h2>Your rights</h2>

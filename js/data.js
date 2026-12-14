@@ -9,6 +9,17 @@
 window.ACADEMY = {
   settings: {
     /*
+     * Prize draw promoted on the certificate request page. Set enabled to
+     * false to hide it. termsUrl should point to the published terms and
+     * conditions; while it is empty the page says terms are available on request.
+     */
+    prizeDraw: {
+      enabled: true,
+      title: "Win £100 and some NVC goodies",
+      text: "Request your certificate for a chance to win £100 and some NVC goodies in our quarterly prize draw. Every certificate you request is a new entry.",
+      termsUrl: "",
+    },
+    /*
      * Pre-filled Microsoft Forms link for certificate requests.
      * See docs/certificate-setup.md. When creating the pre-filled link in
      * Microsoft Forms, type these placeholders as the answers and the site

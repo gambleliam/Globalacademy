@@ -550,3 +550,11 @@ body[data-brand="nutrilabs"] .slide.title-slide { background: linear-gradient(12
   .slide .slide-brand { top: 14px; right: 14px; height: 20px; }
   .slide .slide-num { bottom: 12px; right: 14px; }
 }
+
+/* Prize draw on certificate request page */
+.prize-draw { display: flex; gap: 14px; align-items: flex-start; margin: 4px 0 22px; padding: 16px 18px; border-radius: 14px; background: #fff6e0; border: 1px solid #f3d98c; color: #4a3500; }
+.prize-draw .prize-icon { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: #ffc94d; color: #4a3500; }
+.prize-draw b { display: block; font-size: 1.05rem; margin-bottom: 2px; }
+.prize-draw p { margin: 0 0 6px; }
+.prize-draw small { color: #6b4b00; font-size: 0.8rem; }
+.prize-draw a { color: inherit; }
